@@ -1,7 +1,7 @@
 const SITE_CONFIG = {
   brandName: "Bondoa Gamer",
   email: "rbx331@gmail.com",
-  youtubeChannelId: "PUT_YOUR_CHANNEL_ID_HERE",
+  youtubeChannelId: "UCNOhfe2eC0kl6jTaXkXzyjg",
   links: {
     youtubeMain: "https://www.youtube.com/@bondoa_gamer1st",
     youtubeGame: "https://www.youtube.com/@TheAttackTD",
