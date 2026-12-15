@@ -8,11 +8,11 @@
 </head>
 <body>
   <nav>
-    <a href="/" class="logo">BONDOA GAMER</a>
+    <a href="../" class="logo">BONDOA GAMER</a>
     <div class="nav-links">
-      <a href="/" data-i18n="navHome">الرئيسية</a>
-      <a href="/bg-info" class="active" data-i18n="navInfo">نبذة عني</a>
-      <a href="/bussnies" data-i18n="navBusiness">البزنس والسبونسر</a>
+      <a href="../" data-i18n="navHome">الرئيسية</a>
+      <a href="../bg-info/" class="active" data-i18n="navInfo">نبذة عني</a>
+      <a href="../bussnies/" data-i18n="navBusiness">البزنس والسبونسر</a>
       <div class="lang-switch">
         <button id="btn-ar" class="lang-btn active" onclick="setLanguage('ar')">AR</button>
         <button id="btn-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
@@ -43,7 +43,9 @@
   <footer data-i18n="footer">© 2026 Bondoa Gamer — جميع الحقوق محفوظة</footer>
   <script src="../config.js"></script>
   <script>
-    document.getElementById('game-yt').href = SITE_CONFIG.links.youtubeGame;
+    if (typeof SITE_CONFIG !== 'undefined') {
+      document.getElementById('game-yt').href = SITE_CONFIG.links.youtubeGame;
+    }
   </script>
 </body>
 </html>
