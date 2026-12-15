@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>البزنس والسبونسر | Bondoa Gamer</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo">BONDOA GAMER</a>
+    <div class="nav-links">
+      <a href="/">الرئيسية</a>
+      <a href="/bg-info">نبذة عني</a>
+      <a href="/bussnies" class="active">البزنس والسبونسر</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="hero">
+      <h1>التعاون التجاري والسبونسر (Media Kit)</h1>
+      <p>متاح للتعاون مع شركات الألعاب، المتاجر الرقمية، وبرامج الأفلييت والرعاية الإعلانية.</p>
+      <a id="mail-btn" href="#" class="btn btn-primary">تواصل عبر الإيميل الرسمي</a>
+    </section>
+
+    <h2 class="section-title">لماذا تتعاون مع Bondoa Gamer؟</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>تغطية متعددة المنصات</h3>
+        <p>ظهور علامتك التجارية في الفيديوهات الطويلة، YouTube Shorts، والبث المباشر على YouTube و Kick.</p>
+      </div>
+      <div class="card">
+        <h3>جمهور مهتم بالجيمنج والتقنية</h3>
+        <p>متابعون نشطون في مجتمع ألعاب PC و Roblox وتطوير الألعاب.</p>
+      </div>
+      <div class="card">
+        <h3>بيانات التواصل المباشر</h3>
+        <p>البريد الرسمي للأعمال والاستفسارات:<br><strong id="email-text" style="color:var(--neon-green);"></strong></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 Bondoa Gamer</footer>
+  <script src="../config.js"></script>
+  <script>
+    document.getElementById('email-text').textContent = SITE_CONFIG.email;
+    document.getElementById('mail-btn').href = `mailto:${SITE_CONFIG.email}?subject=Sponsorship / Business Inquiry - Bondoa Gamer`;
+  </script>
+</body>
+</html>

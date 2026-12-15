@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نبذة عني | Bondoa Gamer</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo">BONDOA GAMER</a>
+    <div class="nav-links">
+      <a href="/">الرئيسية</a>
+      <a href="/bg-info" class="active">نبذة عني</a>
+      <a href="/bussnies">البزنس والسبونسر</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h2 class="section-title">من هو Bondoa Gamer؟</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>صناعة المحتوى والبث المباشر</h3>
+        <p>أقدم محتوى جيمنج متنوع، فيديوهات طويلة، شورتس سريعة، وبثوث مباشرة متزامنة على يوتيوب وكيك بتفاعل مستمر مع المتابعين.</p>
+      </div>
+      <div class="card">
+        <h3>تطوير الألعاب والبرمجة</h3>
+        <p>مطور ألعاب مستقل بلغة Luau على منصة Roblox، وأعمل حالياً على تطوير لعبة <strong>The Attack Tower Defense (TATD)</strong>.</p>
+      </div>
+      <div class="card">
+        <h3>قنواتي وحساباتي</h3>
+        <p>يمكنك متابعة القنوات الرسمية أو الانضمام لمجتمع الديسكورد من الروابط بالأسفل.</p>
+        <br>
+        <a id="game-yt" href="#" target="_blank" class="btn btn-outline">قناة اللعبة (@TheAttackTD)</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 Bondoa Gamer</footer>
+  <script src="../config.js"></script>
+  <script>
+    document.getElementById('game-yt').href = SITE_CONFIG.links.youtubeGame;
+  </script>
+</body>
+</html>
