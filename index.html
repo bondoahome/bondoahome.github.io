@@ -7,6 +7,23 @@
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logout-top-btn {
+      background: rgba(255, 70, 70, 0.14);
+      color: #ff6b6b;
+      border: 1px solid rgba(255, 70, 70, 0.45);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .logout-top-btn:hover {
+      background: rgba(255, 70, 70, 0.25);
+    }
     .tier-badge {
       display: inline-block;
       padding: 3px 10px;
@@ -52,20 +69,6 @@
       flex-direction: column;
       gap: 8px;
     }
-    .modal-box select, .modal-box textarea {
-      width: 100%;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-dark);
-      color: var(--text-main);
-    }
-    .status-msg {
-      font-size: 0.88rem;
-      margin-bottom: 10px;
-      color: var(--neon-green);
-    }
     .locked-box {
       background: var(--bg-card);
       border: 1px dashed var(--border-subtle);
@@ -75,13 +78,128 @@
       color: var(--text-muted);
       margin-bottom: 36px;
     }
+    .bondoa-mail-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--neon-green);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 40px;
+    }
+    .bondoa-mail-panel.open {
+      display: block;
+    }
+    .mail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+    .chat-box {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      height: 300px;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .msg-bubble {
+      max-width: 78%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    .msg-user {
+      align-self: flex-start;
+      background: rgba(0, 255, 102, 0.14);
+      border: 1px solid rgba(0, 255, 102, 0.35);
+      color: var(--text-main);
+    }
+    .msg-admin {
+      align-self: flex-end;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+    }
+    .msg-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+    .chat-input-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .chat-input-row input {
+      flex: 1;
+      margin-bottom: 0 !important;
+    }
+    .proof-box {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .admin-panel {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--neon-green);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 40px;
+    }
+    .admin-panel.open {
+      display: block;
+    }
+    .admin-card {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .status-msg {
+      font-size: 0.88rem;
+      margin: 8px 0;
+      color: var(--neon-green);
+    }
+    .modal-box select, .modal-box textarea, .proof-grid select, .proof-grid input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-dark);
+      color: var(--text-main);
+    }
   </style>
 </head>
 <body>
   <nav>
-    <a href="./" class="logo">BONDOA GAMER</a>
+    <div class="top-bar-actions">
+      <button id="top-logout-btn" class="logout-top-btn" style="display:none;" onclick="handleSignOut()">خروج</button>
+      <a href="./" class="logo">BONDOA GAMER</a>
+    </div>
+
     <div class="nav-right">
-      <button id="bondoa-mail-btn" class="account-btn" style="display:none;" onclick="openMailModal()">Bondoa E-mail ✉️</button>
+      <button id="bondoa-mail-btn" class="account-btn" style="display:none;" onclick="toggleBondoaMail()">بندق إيميل ✉️</button>
+      <button id="admin-panel-btn" class="account-btn" style="display:none;" onclick="toggleAdminPanel()">لوحة الأدمن</button>
       <button id="account-trigger" class="account-btn" onclick="openAccountModal()">حسابي</button>
       <div class="lang-switch">
         <button id="btn-ar" class="lang-btn active" onclick="setLanguage('ar')">AR</button>
@@ -91,6 +209,50 @@
   </nav>
 
   <div class="container">
+    <section id="bondoa-mail-panel" class="bondoa-mail-panel">
+      <div class="mail-header">
+        <div>
+          <h3>بندق إيميل ✉️ — <span id="chat-peer-name" style="color:var(--neon-green);">حسابي</span></h3>
+          <span style="font-size:0.84rem;color:var(--text-muted);">محادثة نصية مباشرة (كتابة فقط) وكلام خاص مع Bondoa Gamer</span>
+        </div>
+        <button class="btn btn-outline" onclick="toggleBondoaMail()">إغلاق</button>
+      </div>
+
+      <div id="chat-messages-box" class="chat-box"></div>
+
+      <div class="chat-input-row">
+        <input id="chat-text-input" type="text" placeholder="اكتب رسالتك هنا (كتابة فقط)..." onkeydown="if(event.key==='Enter') sendChatMessage()">
+        <button class="btn btn-primary" onclick="sendChatMessage()">إرسال</button>
+      </div>
+
+      <div class="proof-box">
+        <h4>إرسال صورة التحويل وبيانات الباقة</h4>
+        <div id="mail-status" class="status-msg"></div>
+        <div class="proof-grid">
+          <input id="sender-name" type="text" placeholder="اسمك">
+          <input id="transfer-from" type="text" placeholder="الرقم أو الحساب اللي حولت منه">
+          <select id="requested-tier">
+            <option value="pro">Pro — 60 ج.م / شهرياً</option>
+            <option value="premium">Premium — 175 ج.م / شهرياً</option>
+            <option value="vip">VIP — 350 ج.م / شهرياً</option>
+          </select>
+          <input id="proof-file" type="file" accept="image/*">
+        </div>
+        <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+          <button id="send-mail-btn" class="btn btn-outline" onclick="submitBondoaEmail()">إرسال إثبات التحويل</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin-panel" class="admin-panel">
+      <div class="mail-header">
+        <h3>لوحة إدارة بندق إيميل والرتب 🛡️</h3>
+        <button class="btn btn-outline" onclick="toggleAdminPanel()">إغلاق</button>
+      </div>
+      <div id="admin-status" class="status-msg"></div>
+      <div id="admin-requests-list"></div>
+    </section>
+
     <section class="hero">
       <h1 data-i18n="heroTitle">أهلاً بك في عالم Bondoa Gamer</h1>
       <p data-i18n="heroDesc">صانع محتوى جيمنج، بث مباشر على يوتيوب وكيك، ومطور ألعاب على روبلوكس.</p>
@@ -101,7 +263,6 @@
       </div>
     </section>
 
-    <!-- قسم الباقات والاشتراكات الشهرية -->
     <h2 class="section-title">العضويات والاشتراكات الشهرية</h2>
     <div class="plans-grid">
       <div class="plan-card">
@@ -109,10 +270,10 @@
           <h3>Pro</h3>
           <div class="plan-price">60 ج.م <span style="font-size:0.85rem;color:var(--text-muted);">/ شهرياً</span></div>
           <ul class="plan-list" style="margin-top:12px;">
-            <li>✅ فتح قسم الفيديوهات المدفوعة الحصرية</li>
+            <li>✅ فتح الفيديوهات المدفوعة فقط</li>
           </ul>
         </div>
-        <button class="btn btn-outline" onclick="startSubscription('pro')">اشترك في Pro</button>
+        <button class="btn btn-outline" onclick="openMailWithTier('pro')">اشترك في Pro</button>
       </div>
 
       <div class="plan-card">
@@ -120,11 +281,10 @@
           <h3>Premium</h3>
           <div class="plan-price">175 ج.م <span style="font-size:0.85rem;color:var(--text-muted);">/ شهرياً</span></div>
           <ul class="plan-list" style="margin-top:12px;">
-            <li>✅ كل مميزات باقة Pro</li>
-            <li>✅ إمكانية تسجيل فيديوهات مع Bondoa Gamer</li>
+            <li>✅ مميزات Pro + إمكانية تسجيل فيديوهات معاك</li>
           </ul>
         </div>
-        <button class="btn btn-outline" onclick="startSubscription('premium')">اشترك في Premium</button>
+        <button class="btn btn-outline" onclick="openMailWithTier('premium')">اشترك في Premium</button>
       </div>
 
       <div class="plan-card featured">
@@ -132,32 +292,29 @@
           <h3>VIP 👑</h3>
           <div class="plan-price">350 ج.م <span style="font-size:0.85rem;color:var(--text-muted);">/ شهرياً</span></div>
           <ul class="plan-list" style="margin-top:12px;">
-            <li>✅ كل مميزات باقة Premium</li>
-            <li>✅ تواصل مباشر وكلام خاص مع Bondoa Gamer</li>
+            <li>✅ مميزات Premium + تواصل مباشر وكلام بينك وبينه</li>
           </ul>
         </div>
-        <button class="btn btn-primary" onclick="startSubscription('vip')">اشترك في VIP</button>
+        <button class="btn btn-primary" onclick="openMailWithTier('vip')">اشترك في VIP</button>
       </div>
     </div>
 
-    <!-- قسم الفيديوهات المدفوعة (يفتح لرتبة Pro فأعلى) -->
     <h2 class="section-title">الفيديوهات المدفوعة الحصرية 🔒</h2>
     <div id="exclusive-section" class="locked-box">
-      هذا القسم مخصص للمشتركين في باقات <strong>Pro</strong> و <strong>Premium</strong> و <strong>VIP</strong>. سجل دخولك واشترك عبر <strong>Bondoa E-mail</strong> لفتحه.
+      هذا القسم مخصص للمشتركين في باقات <strong>Pro</strong> و <strong>Premium</strong> و <strong>VIP</strong>. سجل دخولك وافتح <strong>بندق إيميل</strong> للاشتراك.
     </div>
 
-    <!-- قسم الفيديوهات العامة من يوتيوب -->
     <h2 class="section-title" data-i18n="latestVideos">أحدث الفيديوهات</h2>
     <div id="videos-grid" class="videos-row"></div>
   </div>
 
-  <!-- مودال الحسابات (تسجيل دخول / إنشاء حساب) -->
   <div id="account-modal" class="modal-backdrop">
     <div class="modal-box">
-      <h3 id="modal-title">حسابي في Bondoa Gamer</h3>
+      <h3>حسابي في Bondoa Gamer</h3>
       <div id="auth-status" class="status-msg"></div>
 
       <div id="auth-form">
+        <input id="display-name-input" type="text" placeholder="اسمك (اللي هيظهر في بندق إيميل)">
         <input id="email-input" type="email" placeholder="البريد الإلكتروني (Email)">
         <input id="password-input" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)">
         <div class="modal-actions" style="flex-wrap:wrap;">
@@ -171,34 +328,9 @@
         <p id="profile-greeting" style="margin-bottom:10px;"></p>
         <p style="margin-bottom:16px;">الرتبة الحالية: <span id="user-tier-badge" class="tier-badge">FREE</span></p>
         <div class="modal-actions">
-          <button class="btn btn-outline" onclick="handleSignOut()">تسجيل خروج</button>
-          <button class="btn btn-primary" onclick="openMailModalFromProfile()">فتح Bondoa E-mail</button>
+          <button class="btn btn-outline" onclick="closeAccountModal()">إغلاق</button>
+          <button class="btn btn-primary" onclick="closeAccountModal(); toggleBondoaMail(true);">فتح بندق إيميل</button>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- مودال Bondoa E-mail لإرسال إثبات التحويل -->
-  <div id="mail-modal" class="modal-backdrop">
-    <div class="modal-box" style="max-width:460px;">
-      <h3>Bondoa E-mail ✉️ — تأكيد الاشتراك</h3>
-      <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:12px;">
-        ارفع بيانات التحويل وهنراجعها ونفعّل باقتك فوراً.
-      </p>
-      <div id="mail-status" class="status-msg"></div>
-      <input id="sender-name" type="text" placeholder="اسمك الكامل أو اسم قناتك">
-      <input id="transfer-from" type="text" placeholder="الرقم أو الحساب اللي حولت منه">
-      <select id="requested-tier">
-        <option value="pro">باقة Pro — 60 ج.م / شهرياً</option>
-        <option value="premium">باقة Premium — 175 ج.م / شهرياً</option>
-        <option value="vip">باقة VIP — 350 ج.م / شهرياً</option>
-      </select>
-      <label style="display:block;font-size:0.85rem;color:var(--text-muted);margin-bottom:6px;">صورة إثبات التحويل (Screenshot):</label>
-      <input id="proof-file" type="file" accept="image/*">
-      <textarea id="mail-notes" rows="2" placeholder="ملاحظات إضافية (اختياري)"></textarea>
-      <div class="modal-actions">
-        <button class="btn btn-outline" onclick="closeMailModal()">إغلاق</button>
-        <button id="send-mail-btn" class="btn btn-primary" onclick="submitBondoaEmail()">إرسال الإثبات</button>
       </div>
     </div>
   </div>
@@ -215,15 +347,21 @@
   <script>
     const SUPABASE_URL = 'https://tbaglzviinbryjijvxfk.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_Mdue8QWxVE05QewCiVytJQ_QiYX6_s6';
+    const ADMIN_EMAIL = 'rbx331@gmail.com';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let currentUser = null;
     let currentProfile = null;
+    let activeChatUserId = null;
 
     if (typeof SITE_CONFIG !== 'undefined') {
       document.getElementById('yt-link').href = SITE_CONFIG.links.youtubeMain;
       document.getElementById('kick-link').href = SITE_CONFIG.links.kick;
       document.getElementById('discord-link').href = SITE_CONFIG.links.discord;
+    }
+
+    function isAdmin() {
+      return Boolean(currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
     }
 
     async function refreshSession() {
@@ -232,6 +370,8 @@
 
       const trigger = document.getElementById('account-trigger');
       const mailBtn = document.getElementById('bondoa-mail-btn');
+      const adminBtn = document.getElementById('admin-panel-btn');
+      const logoutBtn = document.getElementById('top-logout-btn');
 
       if (currentUser) {
         const { data: profile } = await sb
@@ -240,14 +380,26 @@
           .eq('id', currentUser.id)
           .single();
 
-        currentProfile = profile || { tier: 'free', username: currentUser.email.split('@')[0] };
-        trigger.textContent = `@${currentProfile.username || 'حسابي'} (${currentProfile.tier.toUpperCase()})`;
+        const metaName = currentUser.user_metadata?.display_name;
+        currentProfile = profile || { tier: 'free', username: metaName || currentUser.email.split('@')[0] };
+        const shownName = currentProfile.username || metaName || currentUser.email.split('@')[0];
+
+        trigger.textContent = `${shownName} (${currentProfile.tier.toUpperCase()})`;
+        document.getElementById('chat-peer-name').textContent = shownName;
         mailBtn.style.display = 'inline-block';
+        logoutBtn.style.display = 'inline-block';
+        adminBtn.style.display = isAdmin() ? 'inline-block' : 'none';
+        activeChatUserId = currentUser.id;
         renderMemberPerks(currentProfile.tier);
       } else {
         currentProfile = null;
+        activeChatUserId = null;
         trigger.textContent = 'حسابي';
         mailBtn.style.display = 'none';
+        adminBtn.style.display = 'none';
+        logoutBtn.style.display = 'none';
+        document.getElementById('bondoa-mail-panel').classList.remove('open');
+        document.getElementById('admin-panel').classList.remove('open');
         renderMemberPerks('free');
       }
     }
@@ -257,17 +409,17 @@
       if (tier === 'pro' || tier === 'premium' || tier === 'vip') {
         let extra = '';
         if (tier === 'premium') {
-          extra = `<p style="margin-top:10px;color:var(--neon-green);">🎬 ميزة Premium مفعلة: تقدر تنسق لتسجيل فيديو مع Bondoa Gamer!</p>`;
+          extra = `<p style="margin-top:10px;color:var(--neon-green);">🎬 ميزة Premium: تقدر تسجل معايا فيديوهات!</p>`;
         } else if (tier === 'vip') {
-          extra = `<p style="margin-top:10px;color:var(--neon-green);">👑 ميزة VIP مفعلة: تقدر تسجل فيديوهات + تتواصل مباشرة مع Bondoa Gamer!</p>`;
+          extra = `<p style="margin-top:10px;color:var(--neon-green);">👑 ميزة VIP: تقدر تسجل فيديوهات + تكلمني ويكون بينا كلام خاص!</p>`;
         }
         box.innerHTML = `
-          <h3 style="color:var(--neon-green);margin-bottom:8px;">أهلاً بك في منطقة الأعضاء (${tier.toUpperCase()}) ✅</h3>
-          <p>تم تفعيل اشتراكك بنجاح! هنا هتظهر الفيديوهات الحصرية للمشتركين.</p>
+          <h3 style="color:var(--neon-green);margin-bottom:8px;">مفعل لباقة (${tier.toUpperCase()}) ✅</h3>
+          <p>الفيديوهات المدفوعة مفتوحة لحسابك الآن.</p>
           ${extra}
         `;
       } else {
-        box.innerHTML = `هذا القسم مخصص للمشتركين في باقات <strong>Pro</strong> و <strong>Premium</strong> و <strong>VIP</strong>. سجل دخولك واشترك عبر <strong>Bondoa E-mail</strong> لفتحه.`;
+        box.innerHTML = `هذا القسم مخصص للمشتركين في باقات <strong>Pro</strong> و <strong>Premium</strong> و <strong>VIP</strong>. سجل دخولك وافتح <strong>بندق إيميل</strong> للاشتراك.`;
       }
     }
 
@@ -277,7 +429,7 @@
       if (currentUser && currentProfile) {
         document.getElementById('auth-form').style.display = 'none';
         document.getElementById('profile-box').style.display = 'block';
-        document.getElementById('profile-greeting').textContent = `أهلاً بك يا ${currentUser.email}`;
+        document.getElementById('profile-greeting').textContent = `الاسم: ${currentProfile.username || currentUser.email}`;
         document.getElementById('user-tier-badge').textContent = currentProfile.tier.toUpperCase();
       } else {
         document.getElementById('auth-form').style.display = 'block';
@@ -290,22 +442,34 @@
     }
 
     async function handleSignUp() {
+      const displayName = document.getElementById('display-name-input').value.trim();
       const email = document.getElementById('email-input').value.trim();
       const password = document.getElementById('password-input').value;
       const status = document.getElementById('auth-status');
+
       if (!email || password.length < 6) {
         status.textContent = 'اكتب إيميل صحيح وكلمة مرور 6 أحرف على الأقل.';
         return;
       }
       status.textContent = 'جاري إنشاء الحساب...';
-      const { error } = await sb.auth.signUp({ email, password });
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: { data: { display_name: displayName || email.split('@')[0] } }
+      });
+
       if (error) {
         status.textContent = 'خطأ: ' + error.message;
-      } else {
-        status.textContent = 'تم إنشاء الحساب بنجاح!';
-        await refreshSession();
-        openAccountModal();
+        return;
       }
+
+      if (data.user && displayName) {
+        await sb.from('profiles').update({ username: displayName }).eq('id', data.user.id);
+      }
+
+      status.textContent = 'تم إنشاء الحساب بنجاح!';
+      await refreshSession();
+      openAccountModal();
     }
 
     async function handleSignIn() {
@@ -329,45 +493,98 @@
       closeAccountModal();
     }
 
-    function startSubscription(tier) {
+    function openMailWithTier(tier) {
       if (!currentUser) {
         openAccountModal();
-        document.getElementById('auth-status').textContent = 'سجل دخولك أو أنشئ حساب أولاً عشان تشترك في الباقة.';
+        document.getElementById('auth-status').textContent = 'سجل دخولك أولاً عشان تفتح بندق إيميل.';
         return;
       }
       document.getElementById('requested-tier').value = tier;
-      openMailModal();
+      toggleBondoaMail(true);
     }
 
-    function openMailModal() {
+    async function toggleBondoaMail(forceOpen = false) {
       if (!currentUser) {
         openAccountModal();
         return;
       }
-      document.getElementById('mail-status').textContent = '';
-      document.getElementById('mail-modal').classList.add('open');
+      const panel = document.getElementById('bondoa-mail-panel');
+      const shouldOpen = forceOpen ? true : !panel.classList.contains('open');
+      panel.classList.toggle('open', shouldOpen);
+      if (shouldOpen) {
+        activeChatUserId = currentUser.id;
+        await loadChatMessages(activeChatUserId);
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
-    function openMailModalFromProfile() {
-      closeAccountModal();
-      openMailModal();
+    async function loadChatMessages(targetUserId) {
+      const box = document.getElementById('chat-messages-box');
+      if (!targetUserId) return;
+
+      const { data, error } = await sb
+        .from('bondoa_chat_messages')
+        .select('*')
+        .eq('chat_user_id', targetUserId)
+        .order('created_at', { ascending: true });
+
+      if (error) {
+        box.innerHTML = `<p style="color:#ff6b6b;">تعذر تحميل الرسائل: ${error.message}</p>`;
+        return;
+      }
+
+      if (!data || !data.length) {
+        box.innerHTML = `<p style="color:var(--text-muted);text-align:center;">ابدأ المحادثة النصية الآن في بندق إيميل.</p>`;
+        return;
+      }
+
+      box.innerHTML = data.map(m => {
+        const isMine = m.sender_role === 'user';
+        const timeStr = new Date(m.created_at).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+        return `
+          <div class="msg-bubble ${isMine ? 'msg-user' : 'msg-admin'}">
+            <span class="msg-meta">${m.sender_name} • ${timeStr}</span>
+            <div>${m.message_text}</div>
+          </div>
+        `;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
     }
 
-    function closeMailModal() {
-      document.getElementById('mail-modal').classList.remove('open');
+    async function sendChatMessage() {
+      if (!currentUser || !activeChatUserId) return;
+      const input = document.getElementById('chat-text-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const role = isAdmin() && activeChatUserId !== currentUser.id ? 'admin' : 'user';
+      const senderName = role === 'admin'
+        ? 'Bondoa Gamer'
+        : (currentProfile?.username || currentUser.email.split('@')[0]);
+
+      const { error } = await sb.from('bondoa_chat_messages').insert({
+        chat_user_id: activeChatUserId,
+        sender_role: role,
+        sender_name: senderName,
+        message_text: text
+      });
+
+      if (!error) {
+        input.value = '';
+        await loadChatMessages(activeChatUserId);
+      }
     }
 
     async function submitBondoaEmail() {
       const senderName = document.getElementById('sender-name').value.trim();
       const transferFrom = document.getElementById('transfer-from').value.trim();
       const requestedTier = document.getElementById('requested-tier').value;
-      const notes = document.getElementById('mail-notes').value.trim();
       const fileInput = document.getElementById('proof-file');
       const status = document.getElementById('mail-status');
       const btn = document.getElementById('send-mail-btn');
 
       if (!senderName || !transferFrom) {
-        status.textContent = 'من فضلك اكتب اسمك والرقم اللي حولت منه.';
+        status.textContent = 'اكتب اسمك والرقم أو الحساب اللي حولت منه.';
         return;
       }
 
@@ -398,20 +615,92 @@
         sender_email: currentUser.email,
         transfer_from: transferFrom,
         requested_tier: requestedTier,
-        proof_url: proofUrl,
-        notes: notes
+        proof_url: proofUrl
       });
 
       btn.disabled = false;
       if (insertErr) {
-        status.textContent = 'حدث خطأ أثناء الإرسال: ' + insertErr.message;
+        status.textContent = 'حدث خطأ: ' + insertErr.message;
       } else {
-        status.textContent = 'تم إرسال طلبك بنجاح إلى Bondoa E-mail! هيتم مراجعته وتفعيل باقتك قريباً.';
+        status.textContent = 'تم إرسال طلبك وصورة التحويل داخل موقعك بنجاح!';
         document.getElementById('sender-name').value = '';
         document.getElementById('transfer-from').value = '';
-        document.getElementById('mail-notes').value = '';
         fileInput.value = '';
       }
+    }
+
+    async function toggleAdminPanel() {
+      if (!isAdmin()) return;
+      const panel = document.getElementById('admin-panel');
+      const nextState = !panel.classList.contains('open');
+      panel.classList.toggle('open', nextState);
+      if (nextState) {
+        await loadAdminRequests();
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    async function loadAdminRequests() {
+      const list = document.getElementById('admin-requests-list');
+      list.innerHTML = '<p>جاري تحميل الطلبات...</p>';
+
+      const { data, error } = await sb
+        .from('bondoa_emails')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        list.innerHTML = `<p style="color:#ff6b6b;">خطأ: ${error.message}</p>`;
+        return;
+      }
+
+      if (!data || !data.length) {
+        list.innerHTML = '<p style="color:var(--text-muted);">لا توجد طلبات تحويل حالياً.</p>';
+        return;
+      }
+
+      list.innerHTML = data.map(req => `
+        <div class="admin-card">
+          <div><strong>الاسم:</strong> ${req.sender_name} (${req.sender_email})</div>
+          <div><strong>حول من:</strong> ${req.transfer_from} | <strong>الباقة المطلوبة:</strong> ${req.requested_tier.toUpperCase()}</div>
+          ${req.proof_url ? `<div style="margin:8px 0;"><a href="${req.proof_url}" target="_blank" style="color:var(--neon-green);">عرض صورة إثبات التحويل</a></div>` : ''}
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <select id="tier-select-${req.user_id}" style="max-width:160px;">
+              <option value="free" ${req.requested_tier === 'free' ? 'selected' : ''}>free</option>
+              <option value="pro" ${req.requested_tier === 'pro' ? 'selected' : ''}>pro</option>
+              <option value="premium" ${req.requested_tier === 'premium' ? 'selected' : ''}>premium</option>
+              <option value="vip" ${req.requested_tier === 'vip' ? 'selected' : ''}>vip</option>
+            </select>
+            <button class="btn btn-primary" onclick="setUserTierFromAdmin('${req.user_id}')">تفعيل الرتبة</button>
+            <button class="btn btn-outline" onclick="openUserChatFromAdmin('${req.user_id}', '${req.sender_name}')">فتح شات معاه</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function setUserTierFromAdmin(targetUserId) {
+      const selectEl = document.getElementById(`tier-select-${targetUserId}`);
+      const newTier = selectEl.value;
+      const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+      const status = document.getElementById('admin-status');
+
+      const { error } = await sb
+        .from('profiles')
+        .update({ tier: newTier, tier_expires_at: expiresAt })
+        .eq('id', targetUserId);
+
+      status.textContent = error
+        ? 'خطأ في تحديث الرتبة: ' + error.message
+        : `تم تفعيل رتبة ${newTier.toUpperCase()} لمدة شهر بنجاح!`;
+    }
+
+    async function openUserChatFromAdmin(targetUserId, targetName) {
+      activeChatUserId = targetUserId;
+      document.getElementById('chat-peer-name').textContent = targetName;
+      const panel = document.getElementById('bondoa-mail-panel');
+      panel.classList.add('open');
+      await loadChatMessages(activeChatUserId);
+      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     async function loadYouTubeVideos(lang = localStorage.getItem('bg_lang') || 'ar') {
