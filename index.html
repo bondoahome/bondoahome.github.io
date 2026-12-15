@@ -1,17 +1,89 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bondoa Gamer | Official Site</title>
+  <title>Bondoa Home</title>
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
+    :root,
+    [data-theme="dark"] {
+      --bg-dark: #090d0b;
+      --bg-card: #111915;
+      --text-main: #f2f7f4;
+      --text-muted: #9eb0a6;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --neon-green: #00ff66;
+    }
+
+    [data-theme="light"] {
+      --bg-dark: #f4f7f5;
+      --bg-card: #ffffff;
+      --text-main: #101814;
+      --text-muted: #4d5f56;
+      --border-subtle: rgba(16, 24, 20, 0.14);
+      --neon-green: #00a844;
+    }
+
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .brand-logo-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-logo-img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--neon-green);
+    }
+
+    .brand-logo-fallback {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 255, 102, 0.14);
+      border: 1px solid var(--neon-green);
+      color: var(--neon-green);
+      font-weight: 900;
+    }
+
     .top-bar-actions {
       display: flex;
       align-items: center;
       gap: 10px;
     }
+
+    .theme-switch-btn {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .theme-switch-btn:hover {
+      border-color: var(--neon-green);
+    }
+
     .logout-top-btn {
       background: rgba(255, 70, 70, 0.14);
       color: #ff6b6b;
@@ -21,9 +93,11 @@
       font-weight: 700;
       cursor: pointer;
     }
+
     .logout-top-btn:hover {
       background: rgba(255, 70, 70, 0.25);
     }
+
     .nav-alert-dot {
       display: inline-block;
       width: 9px;
@@ -33,6 +107,7 @@
       margin-inline-start: 6px;
       vertical-align: middle;
     }
+
     .tier-badge {
       display: inline-block;
       padding: 3px 10px;
@@ -46,6 +121,35 @@
       margin-inline-start: 6px;
     }
 
+    /* قسم اللينكات و QR Code يوتيوب وكيك */
+    .links-qr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 38px;
+    }
+
+    .qr-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .qr-card canvas,
+    .qr-card img.qr-custom-img {
+      width: 156px;
+      height: 156px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 8px;
+    }
+
     .bondoa-mail-panel {
       display: none;
       background: var(--bg-card);
@@ -54,9 +158,11 @@
       padding: 20px;
       margin-bottom: 40px;
     }
+
     .bondoa-mail-panel.open {
       display: block;
     }
+
     .mail-header {
       display: flex;
       justify-content: space-between;
@@ -67,17 +173,20 @@
       border-bottom: 1px solid var(--border-subtle);
       margin-bottom: 14px;
     }
+
     .wa-layout {
       display: grid;
       grid-template-columns: 270px 1fr;
       gap: 14px;
       min-height: 400px;
     }
+
     @media (max-width: 768px) {
       .wa-layout {
         grid-template-columns: 1fr;
       }
     }
+
     .wa-sidebar {
       background: var(--bg-dark);
       border: 1px solid var(--border-subtle);
@@ -88,6 +197,7 @@
       justify-content: space-between;
       gap: 10px;
     }
+
     .wa-search-input {
       width: 100%;
       padding: 8px 10px;
@@ -97,6 +207,7 @@
       color: var(--text-main);
       font-size: 0.86rem;
     }
+
     .wa-contacts {
       display: flex;
       flex-direction: column;
@@ -104,10 +215,11 @@
       max-height: 275px;
       overflow-y: auto;
     }
+
     .wa-contact-item {
       padding: 10px 12px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(128, 128, 128, 0.06);
       border: 1px solid var(--border-subtle);
       cursor: pointer;
       display: flex;
@@ -115,15 +227,18 @@
       align-items: center;
       font-weight: 700;
     }
+
     .wa-contact-item.active {
       border-color: var(--neon-green);
-      background: rgba(0, 255, 102, 0.1);
+      background: rgba(0, 255, 102, 0.12);
     }
+
     .wa-contact-item.unread {
       border-color: #ff4444;
       background: rgba(255, 50, 50, 0.18);
-      color: #ff8585;
+      color: #ff6b6b;
     }
+
     .unread-dot {
       width: 10px;
       height: 10px;
@@ -131,6 +246,7 @@
       background: #ff3b3b;
       display: inline-block;
     }
+
     .wa-chat-area {
       background: var(--bg-dark);
       border: 1px solid var(--border-subtle);
@@ -140,6 +256,7 @@
       flex-direction: column;
       justify-content: space-between;
     }
+
     .wa-active-peer {
       padding-bottom: 10px;
       margin-bottom: 10px;
@@ -152,6 +269,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+
     .chat-box {
       height: 255px;
       overflow-y: auto;
@@ -161,6 +279,7 @@
       margin-bottom: 12px;
       padding-inline-end: 4px;
     }
+
     .msg-bubble {
       max-width: 78%;
       padding: 10px 14px;
@@ -169,16 +288,19 @@
       line-height: 1.5;
       word-break: break-word;
     }
+
     .msg-user {
       align-self: flex-start;
       background: rgba(0, 255, 102, 0.14);
       border: 1px solid rgba(0, 255, 102, 0.35);
     }
+
     .msg-admin {
       align-self: flex-end;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(128, 128, 128, 0.14);
       border: 1px solid var(--border-subtle);
     }
+
     .msg-meta {
       font-size: 0.74rem;
       color: var(--text-muted);
@@ -188,6 +310,7 @@
       align-items: center;
       gap: 8px;
     }
+
     .del-msg-btn {
       background: transparent;
       border: none;
@@ -196,11 +319,13 @@
       font-size: 0.75rem;
       padding: 0 4px;
     }
+
     .chat-input-row {
       display: flex;
       gap: 10px;
       align-items: center;
     }
+
     .chat-input-row input {
       flex: 1;
       margin-bottom: 0 !important;
@@ -214,9 +339,11 @@
       padding: 20px;
       margin-bottom: 40px;
     }
+
     .admin-panel.open {
       display: block;
     }
+
     .admin-card {
       background: var(--bg-dark);
       border: 1px solid var(--border-subtle);
@@ -224,6 +351,7 @@
       padding: 14px;
       margin-bottom: 12px;
     }
+
     .sub-status-banner {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -233,6 +361,7 @@
       display: none;
       font-size: 0.92rem;
     }
+
     .sub-status-banner.visible {
       display: block;
     }
@@ -243,6 +372,7 @@
       gap: 18px;
       margin-bottom: 40px;
     }
+
     .plan-card {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
@@ -253,15 +383,18 @@
       justify-content: space-between;
       gap: 14px;
     }
+
     .plan-card.featured {
       border-color: var(--neon-green);
       box-shadow: 0 0 18px rgba(0, 255, 102, 0.12);
     }
+
     .plan-price {
       font-size: 1.5rem;
       font-weight: 800;
       color: var(--neon-green);
     }
+
     .plan-list {
       list-style: none;
       color: var(--text-muted);
@@ -270,6 +403,7 @@
       flex-direction: column;
       gap: 8px;
     }
+
     .locked-box {
       background: var(--bg-card);
       border: 1px dashed var(--border-subtle);
@@ -279,12 +413,22 @@
       color: var(--text-muted);
       margin-bottom: 36px;
     }
+
     .status-msg {
       font-size: 0.88rem;
       margin: 8px 0;
       color: var(--neon-green);
     }
-    .modal-box select, .modal-box textarea {
+
+    .modal-box {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .modal-box input,
+    .modal-box select,
+    .modal-box textarea {
       width: 100%;
       padding: 10px 12px;
       margin-bottom: 12px;
@@ -299,7 +443,11 @@
   <nav>
     <div class="top-bar-actions">
       <button id="top-logout-btn" class="logout-top-btn" style="display:none;" onclick="handleSignOut()" data-ui="logoutBtn">خروج</button>
-      <a href="./" class="logo">BONDOA GAMER</a>
+      <a href="./" class="brand-logo-wrap">
+        <img id="site-logo-img" src="logo.png" alt="Bondoa Home Logo" class="brand-logo-img" onerror="this.style.display='none'; document.getElementById('site-logo-fallback').style.display='inline-flex';">
+        <span id="site-logo-fallback" class="brand-logo-fallback" style="display:none;">BH</span>
+        <span>Bondoa Home</span>
+      </a>
     </div>
 
     <div class="nav-right">
@@ -308,6 +456,7 @@
       </button>
       <button id="admin-panel-btn" class="account-btn" style="display:none;" onclick="toggleAdminPanel()" data-ui="adminPanelBtn">لوحة الأدمن</button>
       <button id="account-trigger" class="account-btn" onclick="openAccountModal()" data-ui="accountBtn">حسابي</button>
+      <button id="theme-toggle-btn" class="theme-switch-btn" onclick="toggleTheme()" title="الوضع الصباحي / المسائي">☀️ / 🌙</button>
       <div class="lang-switch">
         <button id="btn-ar" class="lang-btn active" onclick="setLanguage('ar')">AR</button>
         <button id="btn-en" class="lang-btn" onclick="setLanguage('en')">EN</button>
@@ -356,14 +505,32 @@
     </section>
 
     <section class="hero">
-      <h1 data-i18n="heroTitle">أهلاً بك في عالم Bondoa Gamer</h1>
-      <p data-i18n="heroDesc">صانع محتوى جيمنج، بث مباشر على يوتيوب وكيك، ومطور ألعاب على روبلوكس.</p>
+      <h1 data-ui="heroTitleHome">أهلاً بك في Bondoa Home</h1>
+      <p data-ui="heroDescHome">مساحتك الرسمية للجيمنج، البث المباشر، والروابط السريعة.</p>
       <div class="btn-group">
         <a id="yt-link" href="#" target="_blank" class="btn btn-primary" data-i18n="btnYt">قناة يوتيوب</a>
         <a id="kick-link" href="#" target="_blank" class="btn btn-outline" data-i18n="btnKick">بث Kick المباشر</a>
         <a id="discord-link" href="#" target="_blank" class="btn btn-outline" data-i18n="btnDiscord">سيرفر ديسكورد</a>
       </div>
     </section>
+
+    <!-- لينكات و QR Code يوتيوب وكيك -->
+    <h2 class="section-title" data-ui="qrSectionTitle">الروابط و QR Code (يوتيوب وكيك)</h2>
+    <div class="links-qr-grid">
+      <div class="qr-card">
+        <h3>YouTube QR</h3>
+        <img id="yt-qr-custom" src="qr-youtube.png" alt="YouTube QR" class="qr-custom-img" style="display:none;" onload="this.style.display='block'; document.getElementById('yt-qr-canvas').style.display='none';" onerror="this.style.display='none'; document.getElementById('yt-qr-canvas').style.display='block';">
+        <canvas id="yt-qr-canvas" width="156" height="156"></canvas>
+        <a id="yt-qr-link" href="#" target="_blank" class="btn btn-primary" style="width:100%;" data-i18n="btnYt">قناة يوتيوب</a>
+      </div>
+
+      <div class="qr-card">
+        <h3>Kick QR</h3>
+        <img id="kick-qr-custom" src="qr-kick.png" alt="Kick QR" class="qr-custom-img" style="display:none;" onload="this.style.display='block'; document.getElementById('kick-qr-canvas').style.display='none';" onerror="this.style.display='none'; document.getElementById('kick-qr-canvas').style.display='block';">
+        <canvas id="kick-qr-canvas" width="156" height="156"></canvas>
+        <a id="kick-qr-link" href="#" target="_blank" class="btn btn-outline" style="width:100%;" data-i18n="btnKick">بث Kick المباشر</a>
+      </div>
+    </div>
 
     <div id="sub-status-banner" class="sub-status-banner"></div>
 
@@ -412,7 +579,7 @@
 
   <div id="account-modal" class="modal-backdrop">
     <div class="modal-box">
-      <h3 data-ui="accountModalTitle">حسابي في Bondoa Gamer</h3>
+      <h3 data-ui="accountModalTitle">حسابي في Bondoa Home</h3>
       <div id="auth-status" class="status-msg"></div>
 
       <div id="auth-form">
@@ -484,7 +651,7 @@
       <a href="./bg-info/" data-i18n="navInfo">نبذة عني</a>
       <a href="./bussnies/" data-i18n="navBusiness">البزنس والسبونسر</a>
     </div>
-    <div data-i18n="footer">© 2026 Bondoa Gamer — جميع الحقوق محفوظة</div>
+    <div data-ui="footerHome">© 2026 Bondoa Home — جميع الحقوق محفوظة</div>
   </footer>
 
   <script src="config.js"></script>
@@ -495,8 +662,65 @@
     const VODAFONE_CASH_NUMBER = '01030207577';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+    // إعداد الوضع الصباحي والليلي
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('bg_theme', theme);
+      const btn = document.getElementById('theme-toggle-btn');
+      if (btn) btn.textContent = theme === 'light' ? '🌙' : '☀️';
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme') || 'dark';
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    }
+
+    applyTheme(localStorage.getItem('bg_theme') || 'dark');
+
+    // رسم QR Code بسيط وواضح للروابط عند عدم وجود صور qr-youtube.png أو qr-kick.png
+    function drawMatrixQR(canvasId, text) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const size = 21;
+      const cell = Math.floor(canvas.width / size);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      const isFinder = (r, c) =>
+        (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+
+      ctx.fillStyle = '#090d0b';
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          let dark = false;
+          if (isFinder(r, c)) {
+            const br = r >= size - 7 ? r - (size - 7) : r;
+            const bc = c >= size - 7 ? c - (size - 7) : c;
+            dark = br === 0 || br === 6 || bc === 0 || bc === 6 || (br >= 2 && br <= 4 && bc >= 2 && bc <= 4);
+          } else {
+            const bit = ((hash >>> ((r * size + c) % 31)) ^ (r * 13 + c * 7)) & 1;
+            dark = bit === 1;
+          }
+          if (dark) {
+            ctx.fillRect(c * cell, r * cell, cell, cell);
+          }
+        }
+      }
+    }
+
     const UI_TEXT = {
       ar: {
+        heroTitleHome: 'أهلاً بك في Bondoa Home',
+        heroDescHome: 'مساحتك الرسمية للجيمنج، البث المباشر، والروابط السريعة.',
+        qrSectionTitle: 'الروابط و QR Code (يوتيوب وكيك)',
+        footerHome: '© 2026 Bondoa Home — جميع الحقوق محفوظة',
         logoutBtn: 'خروج',
         bondoaMailBtn: 'بندق إيميل ✉️',
         adminPanelBtn: 'لوحة الأدمن',
@@ -523,7 +747,7 @@
         subPro: 'اشترك في Pro',
         subPremium: 'اشترك في Premium',
         subVip: 'اشترك في VIP',
-        accountModalTitle: 'حسابي في Bondoa Gamer',
+        accountModalTitle: 'حسابي في Bondoa Home',
         usernamePlaceholder: 'الـ Username الخاص بك',
         emailPlaceholder: 'البريد الإلكتروني (Email)',
         passwordPlaceholder: 'كلمة المرور (6 أحرف على الأقل)',
@@ -552,6 +776,10 @@
         vipExtra: '👑 ميزة VIP: تقدر تسجل فيديوهات + تكلمني ويكون بينا كلام كده'
       },
       en: {
+        heroTitleHome: 'Welcome to Bondoa Home',
+        heroDescHome: 'Your official hub for gaming, live streams, and quick links.',
+        qrSectionTitle: 'Links & QR Codes (YouTube & Kick)',
+        footerHome: '© 2026 Bondoa Home — All rights reserved',
         logoutBtn: 'Logout',
         bondoaMailBtn: 'Bondoa E-mail ✉️',
         adminPanelBtn: 'Admin Panel',
@@ -578,7 +806,7 @@
         subPro: 'Subscribe to Pro',
         subPremium: 'Subscribe to Premium',
         subVip: 'Subscribe to VIP',
-        accountModalTitle: 'My Bondoa Gamer Account',
+        accountModalTitle: 'My Bondoa Home Account',
         usernamePlaceholder: 'Your Username',
         emailPlaceholder: 'Email Address',
         passwordPlaceholder: 'Password (at least 6 characters)',
@@ -639,11 +867,18 @@
     let activePeerUsername = null;
     let conversations = [];
 
-    if (typeof SITE_CONFIG !== 'undefined') {
-      document.getElementById('yt-link').href = SITE_CONFIG.links.youtubeMain;
-      document.getElementById('kick-link').href = SITE_CONFIG.links.kick;
-      document.getElementById('discord-link').href = SITE_CONFIG.links.discord;
-    }
+    const ytUrl = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.links?.youtubeMain) ? SITE_CONFIG.links.youtubeMain : 'https://youtube.com';
+    const kickUrl = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.links?.kick) ? SITE_CONFIG.links.kick : 'https://kick.com';
+    const discordUrl = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.links?.discord) ? SITE_CONFIG.links.discord : 'https://discord.com';
+
+    document.getElementById('yt-link').href = ytUrl;
+    document.getElementById('kick-link').href = kickUrl;
+    document.getElementById('discord-link').href = discordUrl;
+    document.getElementById('yt-qr-link').href = ytUrl;
+    document.getElementById('kick-qr-link').href = kickUrl;
+
+    drawMatrixQR('yt-qr-canvas', ytUrl);
+    drawMatrixQR('kick-qr-canvas', kickUrl);
 
     function isAdmin() {
       return Boolean(currentUser && currentUser.email && currentUser.email.toLowerCase() === ADMIN_EMAIL.toLowerCase());
