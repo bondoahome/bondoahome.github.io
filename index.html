@@ -24,6 +24,15 @@
     .logout-top-btn:hover {
       background: rgba(255, 70, 70, 0.25);
     }
+    .nav-alert-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff3b3b;
+      margin-inline-start: 6px;
+      vertical-align: middle;
+    }
     .tier-badge {
       display: inline-block;
       padding: 3px 10px;
@@ -60,9 +69,9 @@
     }
     .wa-layout {
       display: grid;
-      grid-template-columns: 260px 1fr;
+      grid-template-columns: 270px 1fr;
       gap: 14px;
-      min-height: 380px;
+      min-height: 400px;
     }
     @media (max-width: 768px) {
       .wa-layout {
@@ -79,11 +88,20 @@
       justify-content: space-between;
       gap: 10px;
     }
+    .wa-search-input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.86rem;
+    }
     .wa-contacts {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 290px;
+      max-height: 275px;
       overflow-y: auto;
     }
     .wa-contact-item {
@@ -128,9 +146,14 @@
       border-bottom: 1px solid var(--border-subtle);
       font-weight: 700;
       color: var(--neon-green);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .chat-box {
-      height: 250px;
+      height: 255px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -160,7 +183,18 @@
       font-size: 0.74rem;
       color: var(--text-muted);
       margin-bottom: 4px;
-      display: block;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .del-msg-btn {
+      background: transparent;
+      border: none;
+      color: #ff6b6b;
+      cursor: pointer;
+      font-size: 0.75rem;
+      padding: 0 4px;
     }
     .chat-input-row {
       display: flex;
@@ -189,6 +223,18 @@
       border-radius: 12px;
       padding: 14px;
       margin-bottom: 12px;
+    }
+    .sub-status-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: none;
+      font-size: 0.92rem;
+    }
+    .sub-status-banner.visible {
+      display: block;
     }
 
     .plans-grid {
@@ -257,7 +303,9 @@
     </div>
 
     <div class="nav-right">
-      <button id="bondoa-mail-btn" class="account-btn" style="display:none;" onclick="toggleBondoaMail()" data-ui="bondoaMailBtn">بندق إيميل ✉️</button>
+      <button id="bondoa-mail-btn" class="account-btn" style="display:none;" onclick="toggleBondoaMail()">
+        <span data-ui="bondoaMailBtn">بندق إيميل ✉️</span><span id="nav-mail-dot" class="nav-alert-dot" style="display:none;"></span>
+      </button>
       <button id="admin-panel-btn" class="account-btn" style="display:none;" onclick="toggleAdminPanel()" data-ui="adminPanelBtn">لوحة الأدمن</button>
       <button id="account-trigger" class="account-btn" onclick="openAccountModal()" data-ui="accountBtn">حسابي</button>
       <div class="lang-switch">
@@ -279,12 +327,16 @@
 
       <div class="wa-layout">
         <div class="wa-sidebar">
+          <input id="wa-search-input" class="wa-search-input" type="text" data-ui-placeholder="searchUsernamePlaceholder" placeholder="بحث عن Username..." oninput="renderContactsSidebar()">
           <div id="wa-contacts-list" class="wa-contacts"></div>
           <button class="btn btn-primary" onclick="openNewChatModal()" data-ui="newChatBtn">New Chat</button>
         </div>
 
         <div class="wa-chat-area">
-          <div id="wa-active-peer" class="wa-active-peer" data-ui="noChatSelected">اختر محادثة أو اضغط New Chat</div>
+          <div class="wa-active-peer">
+            <span id="wa-active-peer" data-ui="noChatSelected">اختر محادثة أو اضغط New Chat</span>
+            <button id="clear-thread-btn" class="btn btn-outline" style="display:none;padding:4px 10px;font-size:0.78rem;color:#ff6b6b;border-color:rgba(255,107,107,0.4);" onclick="clearActiveThread()" data-ui="clearThreadBtn">مسح المحادثة</button>
+          </div>
           <div id="chat-messages-box" class="chat-box"></div>
           <div class="chat-input-row">
             <input id="chat-text-input" type="text" data-ui-placeholder="chatPlaceholder" placeholder="اكتب رسالتك هنا (كتابة فقط)..." onkeydown="if(event.key==='Enter') sendChatMessage()">
@@ -312,6 +364,8 @@
         <a id="discord-link" href="#" target="_blank" class="btn btn-outline" data-i18n="btnDiscord">سيرفر ديسكورد</a>
       </div>
     </section>
+
+    <div id="sub-status-banner" class="sub-status-banner"></div>
 
     <h2 class="section-title" data-ui="paidVideosTitle">الفيديوهات المدفوعة الحصرية 🔒</h2>
     <div id="exclusive-section" class="locked-box"></div>
@@ -374,7 +428,8 @@
 
       <div id="profile-box" style="display:none;">
         <p id="profile-greeting" style="margin-bottom:10px;"></p>
-        <p style="margin-bottom:16px;"><span data-ui="currentTierLabel">الرتبة الحالية:</span> <span id="user-tier-badge" class="tier-badge">FREE</span></p>
+        <p style="margin-bottom:10px;"><span data-ui="currentTierLabel">الرتبة الحالية:</span> <span id="user-tier-badge" class="tier-badge">FREE</span></p>
+        <p id="profile-expiry" style="font-size:0.88rem;color:var(--text-muted);margin-bottom:16px;"></p>
         <div class="modal-actions">
           <button class="btn btn-outline" onclick="closeAccountModal()" data-ui="closeBtn">إغلاق</button>
           <button class="btn btn-primary" onclick="closeAccountModal(); toggleBondoaMail(true);" data-ui="openMailBtn">فتح بندق إيميل</button>
@@ -401,9 +456,12 @@
   <div id="payment-modal" class="modal-backdrop">
     <div class="modal-box" style="max-width:450px;">
       <h3 data-ui="paymentTitle">تأكيد الاشتراك — فودافون كاش</h3>
-      <p style="font-size:0.9rem;color:var(--neon-green);font-weight:700;margin-bottom:10px;" data-ui="vcInfo">
-        التحويل على فودافون كاش فقط: 01030207577
-      </p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <p style="font-size:0.9rem;color:var(--neon-green);font-weight:700;margin:0;" data-ui="vcInfo">
+          التحويل على فودافون كاش فقط: 01030207577
+        </p>
+        <button type="button" class="btn btn-outline" style="padding:4px 10px;font-size:0.78rem;" onclick="copyVodafoneNumber()" data-ui="copyNumBtn">نسخ الرقم</button>
+      </div>
       <div id="payment-status" class="status-msg"></div>
       <input id="sender-name" type="text" data-ui-placeholder="senderNamePlaceholder" placeholder="الـ Username أو اسمك">
       <input id="transfer-from" type="text" data-ui-placeholder="transferFromPlaceholder" placeholder="رقم فودافون كاش اللي حولت منه">
@@ -445,6 +503,8 @@
         accountBtn: 'حسابي',
         mailTitle: 'بندق إيميل ✉️',
         mailSubtitle: 'دردشة كتابية فقط — اختر Username من اليمين أو ابدأ New Chat',
+        searchUsernamePlaceholder: 'بحث عن Username...',
+        clearThreadBtn: 'مسح المحادثة',
         closeBtn: 'إغلاق',
         newChatBtn: 'New Chat',
         noChatSelected: 'اختر محادثة أو اضغط New Chat',
@@ -477,6 +537,7 @@
         startChatBtn: 'بدء الدردشة',
         paymentTitle: 'تأكيد الاشتراك — فودافون كاش',
         vcInfo: 'التحويل على فودافون كاش فقط: 01030207577',
+        copyNumBtn: 'نسخ الرقم',
         senderNamePlaceholder: 'الـ Username أو اسمك',
         transferFromPlaceholder: 'رقم فودافون كاش اللي حولت منه',
         optPro: 'Pro — 60 ج.م / شهرياً',
@@ -497,6 +558,8 @@
         accountBtn: 'My Account',
         mailTitle: 'Bondoa E-mail ✉️',
         mailSubtitle: 'Text-only chat — Pick a Username on the right or press New Chat',
+        searchUsernamePlaceholder: 'Search Username...',
+        clearThreadBtn: 'Clear Chat',
         closeBtn: 'Close',
         newChatBtn: 'New Chat',
         noChatSelected: 'Select a chat or press New Chat',
@@ -529,6 +592,7 @@
         startChatBtn: 'Start Chat',
         paymentTitle: 'Confirm Subscription — Vodafone Cash',
         vcInfo: 'Vodafone Cash only: 01030207577',
+        copyNumBtn: 'Copy Number',
         senderNamePlaceholder: 'Your Username or Name',
         transferFromPlaceholder: 'Vodafone Cash number you sent from',
         optPro: 'Pro — 60 EGP / month',
@@ -566,6 +630,7 @@
       });
 
       renderMemberPerks(currentProfile?.tier || 'free');
+      renderSubscriptionBanner();
     }
 
     let currentUser = null;
@@ -613,6 +678,8 @@
         logoutBtn.style.display = 'inline-block';
         adminBtn.style.display = isAdmin() ? 'inline-block' : 'none';
         renderMemberPerks(currentProfile.tier);
+        await renderSubscriptionBanner();
+        await updateNavUnreadDot();
       } else {
         currentProfile = null;
         activeConversationId = null;
@@ -622,10 +689,63 @@
         mailBtn.style.display = 'none';
         adminBtn.style.display = 'none';
         logoutBtn.style.display = 'none';
+        document.getElementById('nav-mail-dot').style.display = 'none';
+        document.getElementById('sub-status-banner').classList.remove('visible');
         document.getElementById('bondoa-mail-panel').classList.remove('open');
         document.getElementById('admin-panel').classList.remove('open');
         renderMemberPerks('free');
       }
+    }
+
+    async function renderSubscriptionBanner() {
+      const banner = document.getElementById('sub-status-banner');
+      if (!currentUser || !currentProfile) {
+        banner.classList.remove('visible');
+        return;
+      }
+
+      const { data: latestReq } = await sb
+        .from('bondoa_emails')
+        .select('status, requested_tier, created_at')
+        .eq('user_id', currentUser.id)
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      let daysLeftText = '';
+      if (currentProfile.tier !== 'free' && currentProfile.tier_expires_at) {
+        const diffMs = new Date(currentProfile.tier_expires_at).getTime() - Date.now();
+        const daysLeft = Math.max(0, Math.ceil(diffMs / (1000 * 60 * 60 * 24)));
+        daysLeftText = currentLang() === 'ar'
+          ? ` • متبقي ${daysLeft} يوم`
+          : ` • ${daysLeft} days left`;
+      }
+
+      let reqStatusText = '';
+      if (latestReq) {
+        if (currentLang() === 'ar') {
+          const stMap = { pending: 'قيد المراجعة', approved: 'تم التفعيل', rejected: 'مرفوض' };
+          reqStatusText = ` • حالة آخر طلب (${latestReq.requested_tier.toUpperCase()}): ${stMap[latestReq.status] || latestReq.status}`;
+        } else {
+          reqStatusText = ` • Latest request (${latestReq.requested_tier.toUpperCase()}): ${latestReq.status}`;
+        }
+      }
+
+      banner.innerHTML = currentLang() === 'ar'
+        ? `<strong>حالة اشتراكك:</strong> <span class="tier-badge">${currentProfile.tier.toUpperCase()}</span>${daysLeftText}${reqStatusText}`
+        : `<strong>Subscription status:</strong> <span class="tier-badge">${currentProfile.tier.toUpperCase()}</span>${daysLeftText}${reqStatusText}`;
+      banner.classList.add('visible');
+    }
+
+    async function updateNavUnreadDot() {
+      if (!currentUser) return;
+      const { data: msgs } = await sb.from('bondoa_chat_messages').select('chat_user_id, sender_role, is_read');
+      const hasUnread = (msgs || []).some(m =>
+        isAdmin()
+          ? (m.sender_role === 'user' && !m.is_read && m.chat_user_id !== activeConversationId)
+          : (m.sender_role === 'admin' && !m.is_read && m.chat_user_id !== activeConversationId)
+      );
+      document.getElementById('nav-mail-dot').style.display = hasUnread ? 'inline-block' : 'none';
     }
 
     function renderMemberPerks(tier) {
@@ -656,6 +776,12 @@
         document.getElementById('profile-box').style.display = 'block';
         document.getElementById('profile-greeting').textContent = `Username: ${getMyUsername()}`;
         document.getElementById('user-tier-badge').textContent = currentProfile.tier.toUpperCase();
+        if (currentProfile.tier !== 'free' && currentProfile.tier_expires_at) {
+          const expStr = new Date(currentProfile.tier_expires_at).toLocaleDateString(currentLang() === 'ar' ? 'ar-EG' : 'en-US');
+          document.getElementById('profile-expiry').textContent = currentLang() === 'ar' ? `ينتهي الاشتراك في: ${expStr}` : `Expires on: ${expStr}`;
+        } else {
+          document.getElementById('profile-expiry').textContent = '';
+        }
       } else {
         document.getElementById('auth-form').style.display = 'block';
         document.getElementById('profile-box').style.display = 'none';
@@ -733,14 +859,13 @@
     }
 
     async function loadConversationsSidebar() {
-      const listEl = document.getElementById('wa-contacts-list');
       const { data: msgs, error } = await sb
         .from('bondoa_chat_messages')
         .select('*')
         .order('created_at', { ascending: false });
 
       if (error) {
-        listEl.innerHTML = `<p style="color:#ff6b6b;font-size:0.85rem;">${error.message}</p>`;
+        document.getElementById('wa-contacts-list').innerHTML = `<p style="color:#ff6b6b;font-size:0.85rem;">${error.message}</p>`;
         return;
       }
 
@@ -767,15 +892,32 @@
       }
 
       conversations = Array.from(map.values());
+      renderContactsSidebar();
+      await updateNavUnreadDot();
 
-      if (!conversations.length) {
-        listEl.innerHTML = `<p style="color:var(--text-muted);font-size:0.86rem;text-align:center;margin-top:20px;">${currentLang() === 'ar' ? 'لا توجد محادثات بعد. اضغط New Chat لبدء محادثة.' : 'No chats yet. Press New Chat to start.'}</p>`;
-        document.getElementById('wa-active-peer').textContent = UI_TEXT[currentLang()].noChatSelected;
-        document.getElementById('chat-messages-box').innerHTML = '';
+      if (!activeConversationId && conversations[0]) {
+        await selectConversation(conversations[0].chatUserId, conversations[0].username);
+      }
+    }
+
+    function renderContactsSidebar() {
+      const listEl = document.getElementById('wa-contacts-list');
+      const query = (document.getElementById('wa-search-input')?.value || '').trim().toLowerCase();
+      const filtered = query
+        ? conversations.filter(c => c.username.toLowerCase().includes(query))
+        : conversations;
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<p style="color:var(--text-muted);font-size:0.86rem;text-align:center;margin-top:20px;">${currentLang() === 'ar' ? 'لا توجد محادثات مطابقة. اضغط New Chat.' : 'No matching chats. Press New Chat.'}</p>`;
+        if (!conversations.length) {
+          document.getElementById('wa-active-peer').textContent = UI_TEXT[currentLang()].noChatSelected;
+          document.getElementById('clear-thread-btn').style.display = 'none';
+          document.getElementById('chat-messages-box').innerHTML = '';
+        }
         return;
       }
 
-      listEl.innerHTML = conversations.map(c => {
+      listEl.innerHTML = filtered.map(c => {
         const isActive = c.chatUserId === activeConversationId;
         const unreadClass = (!isActive && c.hasUnread) ? 'unread' : '';
         return `
@@ -785,16 +927,13 @@
           </div>
         `;
       }).join('');
-
-      if (!activeConversationId && conversations[0]) {
-        await selectConversation(conversations[0].chatUserId, conversations[0].username);
-      }
     }
 
     async function selectConversation(chatUserId, username) {
       activeConversationId = chatUserId;
       activePeerUsername = username;
       document.getElementById('wa-active-peer').textContent = username;
+      document.getElementById('clear-thread-btn').style.display = isAdmin() ? 'inline-block' : 'none';
 
       if (isAdmin()) {
         await sb
@@ -839,14 +978,34 @@
       box.innerHTML = data.map(m => {
         const isUserBubble = m.sender_role === 'user';
         const timeStr = new Date(m.created_at).toLocaleTimeString(currentLang() === 'ar' ? 'ar-EG' : 'en-US', { hour: '2-digit', minute: '2-digit' });
+        const seenLabel = m.is_read ? ' ✓✓' : '';
+        const deleteBtn = isAdmin()
+          ? `<button class="del-msg-btn" title="${currentLang() === 'ar' ? 'حذف الرسالة' : 'Delete message'}" onclick="deleteSingleMessage('${m.id}')">✕</button>`
+          : '';
         return `
           <div class="msg-bubble ${isUserBubble ? 'msg-user' : 'msg-admin'}">
-            <span class="msg-meta">${m.sender_name} • ${timeStr}</span>
+            <span class="msg-meta"><span>${m.sender_name} • ${timeStr}${seenLabel}</span>${deleteBtn}</span>
             <div>${m.message_text}</div>
           </div>
         `;
       }).join('');
       box.scrollTop = box.scrollHeight;
+    }
+
+    async function deleteSingleMessage(msgId) {
+      if (!isAdmin()) return;
+      await sb.from('bondoa_chat_messages').delete().eq('id', msgId);
+      await loadMessagesForActiveChat();
+      await loadConversationsSidebar();
+    }
+
+    async function clearActiveThread() {
+      if (!isAdmin() || !activeConversationId) return;
+      await sb.from('bondoa_chat_messages').delete().eq('chat_user_id', activeConversationId);
+      activeConversationId = null;
+      activePeerUsername = null;
+      document.getElementById('clear-thread-btn').style.display = 'none';
+      await loadConversationsSidebar();
     }
 
     function openNewChatModal() {
@@ -883,6 +1042,7 @@
       activeConversationId = targetChatUserId;
       activePeerUsername = shownName;
       document.getElementById('wa-active-peer').textContent = shownName;
+      document.getElementById('clear-thread-btn').style.display = isAdmin() ? 'inline-block' : 'none';
       closeNewChatModal();
       await loadMessagesForActiveChat();
       await loadConversationsSidebar();
@@ -911,6 +1071,13 @@
         await loadMessagesForActiveChat();
         await loadConversationsSidebar();
       }
+    }
+
+    function copyVodafoneNumber() {
+      navigator.clipboard?.writeText(VODAFONE_CASH_NUMBER);
+      document.getElementById('payment-status').textContent = currentLang() === 'ar'
+        ? `تم نسخ الرقم ${VODAFONE_CASH_NUMBER}`
+        : `Copied ${VODAFONE_CASH_NUMBER}`;
     }
 
     function openPaymentModal(tier) {
@@ -968,7 +1135,8 @@
         sender_email: currentUser.email,
         transfer_from: `Vodafone Cash (${VODAFONE_CASH_NUMBER}) - From: ${transferFrom}`,
         requested_tier: requestedTier,
-        proof_url: proofUrl
+        proof_url: proofUrl,
+        status: 'pending'
       });
 
       btn.disabled = false;
@@ -978,6 +1146,7 @@
         status.textContent = currentLang() === 'ar' ? 'تم إرسال طلبك بنجاح إلى فودافون كاش 01030207577!' : 'Request sent to Vodafone Cash 01030207577!';
         document.getElementById('transfer-from').value = '';
         fileInput.value = '';
+        await renderSubscriptionBanner();
       }
     }
 
@@ -1014,35 +1183,59 @@
       list.innerHTML = data.map(req => `
         <div class="admin-card">
           <div><strong>${currentLang() === 'ar' ? 'الاسم:' : 'Name:'}</strong> ${req.sender_name} (${req.sender_email})</div>
-          <div><strong>${currentLang() === 'ar' ? 'بيانات التحويل:' : 'Transfer:'}</strong> ${req.transfer_from} | <strong>${currentLang() === 'ar' ? 'الباقة:' : 'Tier:'}</strong> ${req.requested_tier.toUpperCase()}</div>
+          <div><strong>${currentLang() === 'ar' ? 'بيانات التحويل:' : 'Transfer:'}</strong> ${req.transfer_from} | <strong>${currentLang() === 'ar' ? 'الباقة:' : 'Tier:'}</strong> ${req.requested_tier.toUpperCase()} | <strong>${currentLang() === 'ar' ? 'الحالة:' : 'Status:'}</strong> ${req.status}</div>
           ${req.proof_url ? `<div style="margin:8px 0;"><a href="${req.proof_url}" target="_blank" style="color:var(--neon-green);">${currentLang() === 'ar' ? 'عرض صورة التحويل' : 'View proof image'}</a></div>` : ''}
           <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <select id="tier-select-${req.user_id}" style="max-width:160px;">
+            <select id="tier-select-${req.id}" style="max-width:150px;">
               <option value="free" ${req.requested_tier === 'free' ? 'selected' : ''}>free</option>
               <option value="pro" ${req.requested_tier === 'pro' ? 'selected' : ''}>pro</option>
               <option value="premium" ${req.requested_tier === 'premium' ? 'selected' : ''}>premium</option>
               <option value="vip" ${req.requested_tier === 'vip' ? 'selected' : ''}>vip</option>
             </select>
-            <button class="btn btn-primary" onclick="setUserTierFromAdmin('${req.user_id}')">${currentLang() === 'ar' ? 'تفعيل الرتبة' : 'Activate Tier'}</button>
+            <button class="btn btn-primary" onclick="approveAndActivate('${req.id}', '${req.user_id}')">${currentLang() === 'ar' ? 'قبول وتفعيل' : 'Approve & Activate'}</button>
+            <button class="btn btn-outline" onclick="rejectRequest('${req.id}')">${currentLang() === 'ar' ? 'رفض' : 'Reject'}</button>
             <button class="btn btn-outline" onclick="jumpToUserChat('${req.user_id}', '${req.sender_name.replace(/'/g, "\\'")}')">${currentLang() === 'ar' ? 'فتح الشات' : 'Open Chat'}</button>
+            <button class="btn btn-outline" style="color:#ff6b6b;border-color:rgba(255,107,107,0.4);" onclick="deleteRequestRecord('${req.id}')">${currentLang() === 'ar' ? 'حذف الطلب' : 'Delete'}</button>
           </div>
         </div>
       `).join('');
     }
 
-    async function setUserTierFromAdmin(targetUserId) {
-      const newTier = document.getElementById(`tier-select-${targetUserId}`).value;
+    async function approveAndActivate(reqId, targetUserId) {
+      const newTier = document.getElementById(`tier-select-${reqId}`).value;
       const expiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
-      const status = document.getElementById('admin-status');
+      const statusEl = document.getElementById('admin-status');
 
-      const { error } = await sb
+      const { error: profErr } = await sb
         .from('profiles')
         .update({ tier: newTier, tier_expires_at: expiresAt })
         .eq('id', targetUserId);
 
-      status.textContent = error
-        ? 'Error: ' + error.message
-        : (currentLang() === 'ar' ? `تم تفعيل رتبة ${newTier.toUpperCase()} لمدة شهر بنجاح!` : `Activated ${newTier.toUpperCase()} for 1 month!`);
+      await sb
+        .from('bondoa_emails')
+        .update({ status: 'approved', reviewed_at: new Date().toISOString() })
+        .eq('id', reqId);
+
+      statusEl.textContent = profErr
+        ? 'Error: ' + profErr.message
+        : (currentLang() === 'ar' ? `تم قبول وتفعيل رتبة ${newTier.toUpperCase()} لمدة 30 يوم!` : `Approved & activated ${newTier.toUpperCase()} for 30 days!`);
+      await loadAdminRequests();
+      await refreshSession();
+    }
+
+    async function rejectRequest(reqId) {
+      await sb
+        .from('bondoa_emails')
+        .update({ status: 'rejected', reviewed_at: new Date().toISOString() })
+        .eq('id', reqId);
+      document.getElementById('admin-status').textContent = currentLang() === 'ar' ? 'تم رفض الطلب.' : 'Request rejected.';
+      await loadAdminRequests();
+    }
+
+    async function deleteRequestRecord(reqId) {
+      await sb.from('bondoa_emails').delete().eq('id', reqId);
+      document.getElementById('admin-status').textContent = currentLang() === 'ar' ? 'تم حذف الطلب لتوفير المساحة.' : 'Request deleted to free space.';
+      await loadAdminRequests();
     }
 
     async function jumpToUserChat(targetUserId, targetName) {
