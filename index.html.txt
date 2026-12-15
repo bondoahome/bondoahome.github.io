@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bondoa Gamer | الموقع الرسمي</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <a href="/" class="logo">BONDOA GAMER</a>
+    <div class="nav-links">
+      <a href="/" class="active">الرئيسية</a>
+      <a href="/bg-info">نبذة عني</a>
+      <a href="/bussnies">البزنس والسبونسر</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <section class="hero">
+      <h1>أهلاً بك في عالم Bondoa Gamer</h1>
+      <p>صانع محتوى جيمنج، بث مباشر على يوتيوب وكيك، ومطور ألعاب على روبلوكس.</p>
+      <div class="btn-group">
+        <a id="yt-link" href="#" target="_blank" class="btn btn-primary">قناة يوتيوب</a>
+        <a id="kick-link" href="#" target="_blank" class="btn btn-outline">بث Kick المباشر</a>
+        <a id="discord-link" href="#" target="_blank" class="btn btn-outline">سيرفر ديسكورد</a>
+      </div>
+    </section>
+
+    <h2 class="section-title">أحدث الفيديوهات (يتحدث تلقائياً)</h2>
+    <div id="videos-grid" class="grid">
+      <div class="card"><p>جاري تحميل أحدث الفيديوهات أو في انتظار إضافة Channel ID...</p></div>
+    </div>
+  </div>
+
+  <footer>© 2026 Bondoa Gamer — جميع الحقوق محفوظة</footer>
+
+  <script src="config.js"></script>
+  <script>
+    document.getElementById('yt-link').href = SITE_CONFIG.links.youtubeMain;
+    document.getElementById('kick-link').href = SITE_CONFIG.links.kick;
+    document.getElementById('discord-link').href = SITE_CONFIG.links.discord;
+
+    async function loadYouTubeVideos() {
+      const grid = document.getElementById('videos-grid');
+      if (!SITE_CONFIG.youtubeChannelId || SITE_CONFIG.youtubeChannelId === "PUT_YOUR_CHANNEL_ID_HERE") {
+        grid.innerHTML = `
+          <div class="card">
+            <h3>فيديو مميز على القناة</h3>
+            <p>أضف الـ Channel ID في ملف config.js لتظهر أحدث فيديوهاتك هنا تلقائياً فور نشرها!</p>
+            <br><a href="${SITE_CONFIG.links.youtubeMain}" target="_blank" class="btn btn-outline">شاهد القناة الآن</a>
+          </div>`;
+        return;
+      }
+      const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${SITE_CONFIG.youtubeChannelId}`;
+      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+      try {
+        const res = await fetch(apiUrl);
+        const data = await res.json();
+        grid.innerHTML = data.items.slice(0, 6).map(video => `
+          <div class="card">
+            <img src="https://i.ytimg.com/vi/${video.guid.split(':')[2]}/hqdefault.jpg" alt="${video.title}">
+            <h3>${video.title}</h3>
+            <p>تاريخ النشر: ${new Date(video.pubDate).toLocaleDateString('ar-EG')}</p>
+            <br><a href="${video.link}" target="_blank" class="btn btn-outline">مشاهدة الفيديو</a>
+          </div>
+        `).join('');
+      } catch (e) {
+        grid.innerHTML = `<div class="card"><p>تعذر تحميل الفيديوهات حالياً، يمكنك زيارة القناة مباشرة.</p></div>`;
+      }
+    }
+    loadYouTubeVideos();
+  </script>
+</body>
+</html>
