@@ -46,6 +46,7 @@
     async function loadYouTubeVideos(lang = localStorage.getItem('bg_lang') || 'ar') {
       const t = TRANSLATIONS[lang];
       const grid = document.getElementById('videos-grid');
+
       if (!SITE_CONFIG.youtubeChannelId || SITE_CONFIG.youtubeChannelId === "PUT_YOUR_CHANNEL_ID_HERE") {
         grid.innerHTML = `
           <div class="card">
@@ -55,23 +56,50 @@
           </div>`;
         return;
       }
+
+      grid.innerHTML = `<div class="card"><p>${t.loadingVideos}</p></div>`;
+
       const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${SITE_CONFIG.youtubeChannelId}`;
-      const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+      const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`;
+
       try {
-        const res = await fetch(apiUrl);
-        const data = await res.json();
-        grid.innerHTML = data.items.slice(0, 6).map(video => `
-          <div class="card">
-            <img src="https://i.ytimg.com/vi/${video.guid.split(':')[2]}/hqdefault.jpg" alt="${video.title}">
-            <h3>${video.title}</h3>
-            <p>${t.publishDate} ${new Date(video.pubDate).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-US')}</p>
-            <br><a href="${video.link}" target="_blank" class="btn btn-outline">${t.watchVideo}</a>
-          </div>
-        `).join('');
+        const res = await fetch(proxyUrl);
+        if (!res.ok) throw new Error('Network error');
+        const xmlText = await res.text();
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(xmlText, 'text/xml');
+        const entries = Array.from(xmlDoc.querySelectorAll('entry')).slice(0, 6);
+
+        if (!entries.length) throw new Error('No entries');
+
+        grid.innerHTML = entries.map(entry => {
+          const title = entry.querySelector('title')?.textContent || '';
+          const link = entry.querySelector('link')?.getAttribute('href') || SITE_CONFIG.links.youtubeMain;
+          const videoId = entry.querySelector('yt\\:videoId, videoId')?.textContent || '';
+          const pubDate = entry.querySelector('published')?.textContent || '';
+          const thumb = videoId
+            ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
+            : '';
+
+          return `
+            <div class="card">
+              ${thumb ? `<img src="${thumb}" alt="${title}">` : ''}
+              <h3>${title}</h3>
+              ${pubDate ? `<p>${t.publishDate} ${new Date(pubDate).toLocaleDateString(lang === 'ar' ? 'ar-EG' : 'en-US')}</p>` : ''}
+              <br><a href="${link}" target="_blank" class="btn btn-outline">${t.watchVideo}</a>
+            </div>
+          `;
+        }).join('');
       } catch (e) {
-        grid.innerHTML = `<div class="card"><p>${t.loadingVideos}</p></div>`;
+        grid.innerHTML = `
+          <div class="card">
+            <h3>${t.placeholderVidTitle}</h3>
+            <p>${t.loadingVideos}</p>
+            <br><a href="${SITE_CONFIG.links.youtubeMain}" target="_blank" class="btn btn-outline">${t.watchChannel}</a>
+          </div>`;
       }
     }
+
     window.onLangChange = loadYouTubeVideos;
     loadYouTubeVideos();
   </script>
