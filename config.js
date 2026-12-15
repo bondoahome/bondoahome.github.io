@@ -6,7 +6,7 @@ const SITE_CONFIG = {
     youtubeMain: "https://www.youtube.com/@bondoa_gamer1st",
     youtubeGame: "https://www.youtube.com/@TheAttackTD",
     kick: "https://kick.com/bondoa-gamer",
-    discord: "https://discord.gg/YOUR_INVITE_CODE",
+    discord: "https://discord.gg/4CEg26z2Wr",
     robloxGame: "https://www.roblox.com/games/99478815692634"
   }
 };
