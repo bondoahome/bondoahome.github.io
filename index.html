@@ -44,16 +44,17 @@
     }
 
     .brand-logo-img {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       border-radius: 10px;
       object-fit: cover;
-      border: 1px solid var(--neon-green);
+      border: 1px solid rgba(110, 215, 255, 0.55);
+      box-shadow: 0 0 12px rgba(255, 165, 90, 0.22);
     }
 
     .brand-logo-fallback {
-      width: 38px;
-      height: 38px;
+      width: 42px;
+      height: 42px;
       border-radius: 10px;
       display: inline-flex;
       align-items: center;
@@ -62,6 +63,17 @@
       border: 1px solid var(--neon-green);
       color: var(--neon-green);
       font-weight: 900;
+    }
+
+    .hero-logo-banner {
+      width: 132px;
+      height: 132px;
+      border-radius: 22px;
+      object-fit: cover;
+      margin: 0 auto 16px;
+      display: block;
+      border: 1px solid rgba(110, 215, 255, 0.5);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
     }
 
     .top-bar-actions {
@@ -121,7 +133,6 @@
       margin-inline-start: 6px;
     }
 
-    /* قسم اللينكات و QR Code يوتيوب وكيك */
     .links-qr-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -444,7 +455,7 @@
     <div class="top-bar-actions">
       <button id="top-logout-btn" class="logout-top-btn" style="display:none;" onclick="handleSignOut()" data-ui="logoutBtn">خروج</button>
       <a href="./" class="brand-logo-wrap">
-        <img id="site-logo-img" src="logo.png" alt="Bondoa Home Logo" class="brand-logo-img" onerror="this.style.display='none'; document.getElementById('site-logo-fallback').style.display='inline-flex';">
+        <img id="site-logo-img" src="bondoa home logo.jpeg" alt="Bondoa Home Logo" class="brand-logo-img" onerror="this.style.display='none'; document.getElementById('site-logo-fallback').style.display='inline-flex';">
         <span id="site-logo-fallback" class="brand-logo-fallback" style="display:none;">BH</span>
         <span>Bondoa Home</span>
       </a>
@@ -505,6 +516,7 @@
     </section>
 
     <section class="hero">
+      <img src="bondoa home logo.jpeg" alt="Bondoa Home" class="hero-logo-banner" onerror="this.style.display='none';">
       <h1 data-ui="heroTitleHome">أهلاً بك في Bondoa Home</h1>
       <p data-ui="heroDescHome">مساحتك الرسمية للجيمنج، البث المباشر، والروابط السريعة.</p>
       <div class="btn-group">
@@ -514,7 +526,6 @@
       </div>
     </section>
 
-    <!-- لينكات و QR Code يوتيوب وكيك -->
     <h2 class="section-title" data-ui="qrSectionTitle">الروابط و QR Code (يوتيوب وكيك)</h2>
     <div class="links-qr-grid">
       <div class="qr-card">
@@ -662,7 +673,6 @@
     const VODAFONE_CASH_NUMBER = '01030207577';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    // إعداد الوضع الصباحي والليلي
     function applyTheme(theme) {
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem('bg_theme', theme);
@@ -677,7 +687,6 @@
 
     applyTheme(localStorage.getItem('bg_theme') || 'dark');
 
-    // رسم QR Code بسيط وواضح للروابط عند عدم وجود صور qr-youtube.png أو qr-kick.png
     function drawMatrixQR(canvasId, text) {
       const canvas = document.getElementById(canvasId);
       if (!canvas) return;
