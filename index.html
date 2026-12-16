@@ -316,9 +316,17 @@
 
     .qr-card canvas,
     .qr-card img.qr-custom-img {
-      width: 160px;
-      height: 160px;
+      width: 190px;
+      height: 230px;
+      object-fit: contain;
       border-radius: 14px;
+      background: transparent;
+      padding: 2px;
+    }
+
+    .qr-card canvas {
+      width: 168px;
+      height: 168px;
       background: #ffffff;
       padding: 8px;
     }
@@ -715,7 +723,7 @@
         <img src="bondoa home logo.jpeg" alt="Bondoa Home" class="hero-logo-banner" onerror="this.style.display='none';">
       </div>
       <div>
-        <div class="hero-kicker" data-ui="heroKicker">⚡ BOND0A GAMER • OFFICIAL PLATFORM</div>
+        <div class="hero-kicker" data-ui="heroKicker">⚡ BONDOA GAMER • OFFICIAL PLATFORM</div>
         <h1 data-ui="heroTitleHome">أهلاً بك في Bondoa Home</h1>
         <p data-ui="heroDescHome">مساحتك الرسمية للجيمنج، البث المباشر، والروابط السريعة.</p>
         <div class="btn-group">
@@ -725,8 +733,8 @@
         </div>
         <div class="hero-highlights">
           <span class="highlight-chip" data-ui="chipLive">🔴 Kick Live Streams</span>
-          <span class="highlight-chip" data-ui="chipMail">✉️ Bondoa E-mail Chat</span>
-          <span class="highlight-chip" data-ui="chipTiers">👑 Pro / Premium / VIP</span>
+          <span class="highlight-chip" data-ui="chipMail">✉️ بندق إيميل للدردشة</span>
+          <span class="highlight-chip" data-ui="chipTiers">👑 عضويات Pro / Premium / VIP</span>
         </div>
       </div>
     </section>
@@ -743,15 +751,15 @@
     <div class="links-qr-grid">
       <div class="qr-card">
         <h3>YouTube QR</h3>
-        <img id="yt-qr-custom" src="qr-youtube.png" alt="YouTube QR" class="qr-custom-img" style="display:none;" onload="this.style.display='block'; document.getElementById('yt-qr-canvas').style.display='none';" onerror="this.style.display='none'; document.getElementById('yt-qr-canvas').style.display='block';">
-        <canvas id="yt-qr-canvas" width="160" height="160"></canvas>
+        <img id="yt-qr-custom" src="Youtube BG QR.png" alt="YouTube QR" class="qr-custom-img" onload="this.style.display='block'; document.getElementById('yt-qr-canvas').style.display='none';" onerror="this.style.display='none'; document.getElementById('yt-qr-canvas').style.display='block';">
+        <canvas id="yt-qr-canvas" width="168" height="168"></canvas>
         <a id="yt-qr-link" href="#" target="_blank" class="btn btn-primary" style="width:100%;" data-i18n="btnYt">قناة يوتيوب</a>
       </div>
 
       <div class="qr-card">
         <h3>Kick QR</h3>
-        <img id="kick-qr-custom" src="qr-kick.png" alt="Kick QR" class="qr-custom-img" style="display:none;" onload="this.style.display='block'; document.getElementById('kick-qr-canvas').style.display='none';" onerror="this.style.display='none'; document.getElementById('kick-qr-canvas').style.display='block';">
-        <canvas id="kick-qr-canvas" width="160" height="160"></canvas>
+        <img id="kick-qr-custom" src="Kick BG QR.png" alt="Kick QR" class="qr-custom-img" onload="this.style.display='block'; document.getElementById('kick-qr-canvas').style.display='none';" onerror="this.style.display='none'; document.getElementById('kick-qr-canvas').style.display='block';">
+        <canvas id="kick-qr-canvas" width="168" height="168"></canvas>
         <a id="kick-qr-link" href="#" target="_blank" class="btn btn-outline" style="width:100%;" data-i18n="btnKick">بث Kick المباشر</a>
       </div>
     </div>
