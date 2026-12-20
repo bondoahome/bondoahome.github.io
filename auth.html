@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول — Bondoa Home</title>
+  <link rel="icon" type="image/jpeg" href="bondoa home logo.jpeg">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #070b0e;
+      --card: rgba(15, 23, 30, 0.94);
+      --input: #0d141a;
+      --text: #f4f8fb;
+      --muted: #98aab8;
+      --border: rgba(148, 179, 204, 0.2);
+      --green: #00ff66;
+      --cyan: #5ce1ff;
+      --err: #ff6b6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 170, 82, 0.1), transparent 35%),
+        radial-gradient(circle at 80% 20%, rgba(92, 225, 255, 0.1), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .auth-brand img {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid var(--cyan);
+    }
+    .auth-brand h1 { margin: 0; font-size: 1.35rem; font-weight: 900; }
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .mode-btn {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--input);
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      background: rgba(0, 255, 102, 0.14);
+      border-color: var(--green);
+      color: var(--green);
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+    .field input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--input);
+      color: var(--text);
+      font-size: 0.93rem;
+      outline: none;
+    }
+    .field input:focus { border-color: var(--cyan); }
+    .hint { font-size: 0.78rem; margin-top: 4px; color: var(--muted); }
+    .hint.ok { color: var(--green); }
+    .hint.bad { color: var(--err); }
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: var(--green);
+      color: #06100a;
+      font-weight: 900;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .submit-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      display: none;
+      line-height: 1.5;
+    }
+    .msg.show { display: block; }
+    .msg.ok { background: rgba(0, 255, 102, 0.12); border: 1px solid var(--green); color: var(--green); }
+    .msg.err { background: rgba(255, 107, 107, 0.14); border: 1px solid var(--err); color: var(--err); }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-card">
+    <div class="auth-brand">
+      <img src="bondoa home logo.jpeg" alt="Bondoa Home">
+      <h1>Bondoa Home</h1>
+    </div>
+
+    <div class="mode-switch">
+      <button type="button" id="tab-login" class="mode-btn active" onclick="switchMode('login')">تسجيل دخول</button>
+      <button type="button" id="tab-signup" class="mode-btn" onclick="switchMode('signup')">إنشاء حساب</button>
+    </div>
+
+    <!-- تسجيل دخول: Username أو Email + Password فقط (بدون تحقق إيميل إضافي) -->
+    <form id="login-form" onsubmit="handleLogin(event)">
+      <div class="field">
+        <label for="login-identifier">اسم الـ Username أو الإيميل</label>
+        <input id="login-identifier" type="text" required autocomplete="username" placeholder="مثال: BondoaGamer أو email@example.com">
+      </div>
+      <div class="field">
+        <label for="login-password">الباسورد</label>
+        <input id="login-password" type="password" required autocomplete="current-password" placeholder="أدخل كلمة المرور">
+      </div>
+      <button type="submit" id="login-submit" class="submit-btn">تسجيل دخول</button>
+    </form>
+
+    <!-- إنشاء حساب + تأكيد الإيميل -->
+    <form id="signup-form" style="display:none;" onsubmit="handleSignup(event)">
+      <div class="field">
+        <label for="real-name">الاسم الحقيقي (Your Real Name)</label>
+        <input id="real-name" type="text" required placeholder="مثال: بندق محمد">
+      </div>
+      <div class="field">
+        <label for="account-username">اسم الظهور على الموقع (Your Account Username)</label>
+        <input id="account-username" type="text" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_.\u0600-\u06FF ]+" placeholder="مثال: Bondoa_99" oninput="checkUsernameAvailability()">
+        <div id="username-hint" class="hint">يُمنع تكرار نفس الـ Username مع أي حساب آخر.</div>
+      </div>
+      <div class="field">
+        <label for="signup-email">الإيميل</label>
+        <input id="signup-email" type="email" required placeholder="name@example.com">
+      </div>
+      <div class="field">
+        <label for="signup-phone">رقم الهاتف</label>
+        <input id="signup-phone" type="tel" required placeholder="01xxxxxxxxx">
+      </div>
+      <div class="field">
+        <label for="birth-year">السنة اللي اتولدت فيها</label>
+        <input id="birth-year" type="number" required min="1940" max="2023" placeholder="مثال: 2011">
+      </div>
+      <div class="field">
+        <label for="signup-password">الباسورد</label>
+        <input id="signup-password" type="password" required minlength="6" placeholder="6 أحرف أو أرقام على الأقل">
+      </div>
+      <button type="submit" id="signup-submit" class="submit-btn">إنشاء حساب</button>
+    </form>
+
+    <div id="auth-msg" class="msg"></div>
+    <a class="back-link" href="./index.html">العودة إلى Bondoa Home</a>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://tbaglzviinbryjijvxfk.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_Mdue8QWxVE05QewCiVytJQ_QiYX6_s6';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let usernameAvailable = false;
+    let checkTimer = null;
+
+    function switchMode(mode) {
+      const isLogin = mode === 'login';
+      document.getElementById('tab-login').classList.toggle('active', isLogin);
+      document.getElementById('tab-signup').classList.toggle('active', !isLogin);
+      document.getElementById('login-form').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('signup-form').style.display = isLogin ? 'none' : 'block';
+      showMsg('', '');
+    }
+
+    function showMsg(text, type) {
+      const el = document.getElementById('auth-msg');
+      if (!text) { el.className = 'msg'; el.textContent = ''; return; }
+      el.textContent = text;
+      el.className = `msg show ${type}`;
+    }
+
+    function checkUsernameAvailability() {
+      clearTimeout(checkTimer);
+      const raw = document.getElementById('account-username').value.trim();
+      const hint = document.getElementById('username-hint');
+      usernameAvailable = false;
+
+      if (raw.length < 3) {
+        hint.textContent = 'اكتب 3 أحرف على الأقل.';
+        hint.className = 'hint bad';
+        return;
+      }
+
+      hint.textContent = 'جاري التحقق من توفر الـ Username...';
+      hint.className = 'hint';
+
+      checkTimer = setTimeout(async () => {
+        const { data, error } = await sb
+          .from('profiles')
+          .select('id')
+          .ilike('username', raw)
+          .limit(1);
+
+        if (error) {
+          hint.textContent = 'تعذر التحقق الآن، حاول مرة أخرى.';
+          hint.className = 'hint bad';
+          return;
+        }
+        if (data && data.length > 0) {
+          usernameAvailable = false;
+          hint.textContent = 'الـ Username ده مستخدم بالفعل، اختار اسم تاني.';
+          hint.className = 'hint bad';
+        } else {
+          usernameAvailable = true;
+          hint.textContent = 'الـ Username متاح ✅';
+          hint.className = 'hint ok';
+        }
+      }, 350);
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('login-identifier').value.trim();
+      const password = document.getElementById('login-password').value;
+      const btn = document.getElementById('login-submit');
+      btn.disabled = true;
+      showMsg('', '');
+
+      let emailToUse = identifier;
+      if (!identifier.includes('@')) {
+        const { data: resolvedEmail, error: rpcErr } = await sb.rpc('get_email_by_username', { p_username: identifier });
+        if (rpcErr || !resolvedEmail) {
+          btn.disabled = false;
+          showMsg('لم يتم العثور على حساب بهذا الـ Username.', 'err');
+          return;
+        }
+        emailToUse = resolvedEmail;
+      }
+
+      const { error } = await sb.auth.signInWithPassword({ email: emailToUse, password });
+      btn.disabled = false;
+
+      if (error) {
+        const msg = error.message.toLowerCase().includes('email not confirmed')
+          ? 'حسابك لم يتم تأكيده بعد من الإيميل. افتح صندوق الوارد واضغط رابط التأكيد.'
+          : 'بيانات الدخول غير صحيحة.';
+        showMsg(msg, 'err');
+        return;
+      }
+
+      window.location.href = './index.html';
+    }
+
+    async function handleSignup(e) {
+      e.preventDefault();
+      const realName = document.getElementById('real-name').value.trim();
+      const username = document.getElementById('account-username').value.trim();
+      const email = document.getElementById('signup-email').value.trim();
+      const phone = document.getElementById('signup-phone').value.trim();
+      const birthYear = parseInt(document.getElementById('birth-year').value, 10);
+      const password = document.getElementById('signup-password').value;
+      const btn = document.getElementById('signup-submit');
+
+      // تحقق نهائي من عدم تكرار الـ Username قبل الإنشاء
+      const { data: existing } = await sb.from('profiles').select('id').ilike('username', username).limit(1);
+      if (existing && existing.length > 0) {
+        usernameAvailable = false;
+        checkUsernameAvailability();
+        showMsg('لا يمكن إتمام التسجيل لأن الـ Username مستخدم بالفعل.', 'err');
+        return;
+      }
+
+      btn.disabled = true;
+      showMsg('', '');
+
+      const redirectUrl = `${window.location.origin}/auth.html`;
+      const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: redirectUrl,
+          data: {
+            real_name: realName,
+            display_name: username,
+            phone,
+            birth_year: birthYear
+          }
+        }
+      });
+
+      btn.disabled = false;
+      if (error) {
+        showMsg('تعذر إنشاء الحساب: ' + error.message, 'err');
+        return;
+      }
+
+      if (data.user) {
+        await sb.from('profiles').upsert({
+          id: data.user.id,
+          username,
+          real_name: realName,
+          phone,
+          birth_year: birthYear,
+          tier: 'free'
+        });
+      }
+
+      showMsg('تم إنشاء الحساب! أرسلنا رسالة تأكيد إلى إيميلك — فعّل الرابط ثم ارجع لتسجيل الدخول.', 'ok');
+      switchMode('login');
+      document.getElementById('login-identifier').value = username;
+      showMsg('تم إنشاء الحساب! أرسلنا رسالة تأكيد إلى إيميلك — بعد التفعيل اكتب الباسورد وسجّل دخولك.', 'ok');
+    }
+  </script>
+</body>
+</html>
