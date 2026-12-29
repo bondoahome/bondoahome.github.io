@@ -9,6 +9,7 @@
   <link rel="apple-touch-icon" href="bondoa home logo.jpeg">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1325421196225755" crossorigin="anonymous"></script>
   <style>
     :root,
     [data-theme="dark"] {
@@ -685,12 +686,8 @@
     }
     footer { border-top: 1px solid var(--border-subtle); background: var(--bg-elevated); margin-top: 24px; }
   </style>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1325421196225755" crossorigin="anonymous"></script>
 </head>
 <body>
-<!-- Ad 1 -->
-<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1325421196225755" data-ad-slot="7948465011" data-ad-format="auto" data-full-width-responsive="true"></ins>
-<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   <nav>
     <div class="top-bar-actions">
       <button id="top-logout-btn" class="logout-top-btn" style="display:none;" onclick="handleSignOut()" data-ui="logoutBtn">خروج</button>
@@ -750,7 +747,6 @@
           </div>
 
           <div id="chat-messages-box" class="wa-messages"></div>
-
           <div id="wa-disabled-banner" class="wa-disabled-banner"></div>
 
           <div id="wa-emoji-bar" class="wa-emoji-bar">
@@ -813,6 +809,12 @@
     <h2 class="section-title" data-i18n="latestVideos">أحدث الفيديوهات</h2>
     <div id="videos-grid" class="videos-row"></div>
 
+    <!-- Ad 1 -->
+    <section style="margin: 28px 0;">
+      <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1325421196225755" data-ad-slot="7948465011" data-ad-format="auto" data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </section>
+
     <h2 class="section-title" style="margin-top:42px;" data-ui="qrSectionTitle">الروابط و QR Code (يوتيوب وكيك)</h2>
     <div class="links-qr-grid">
       <div class="qr-card">
@@ -836,7 +838,7 @@
         <div>
           <h3>Pro</h3>
           <div class="plan-price"><span data-ui="proPrice">60 ج.م</span> <span style="font-size:0.85rem;color:var(--text-muted);" data-ui="perMonth">/ شهرياً</span></div>
-          <ul class="plan-list" style="margin-top:14px;"><li data-ui="proPerk">✅ هيتفتحلك الفيديوهات المدفوعة فقط</li></ul>
+          <ul class="plan-list" style="margin-top:14px;"><li data-ui="proPerk">✅ هيتفتحله الفيديوهات المدفوعة فقط</li></ul>
         </div>
         <button class="btn btn-outline" onclick="openPaymentModal('pro')" data-ui="subPro">اشترك في Pro</button>
       </div>
@@ -844,7 +846,7 @@
         <div>
           <h3>Premium</h3>
           <div class="plan-price"><span data-ui="premiumPrice">175 ج.م</span> <span style="font-size:0.85rem;color:var(--text-muted);" data-ui="perMonth">/ شهرياً</span></div>
-          <ul class="plan-list" style="margin-top:14px;"><li data-ui="premiumPerk">✅ Pro + تقدر تسجل مع Bondoa Gmaer فيديوهات</li></ul>
+          <ul class="plan-list" style="margin-top:14px;"><li data-ui="premiumPerk">✅ Pro + تقدر تسجل مع Bondoa Gamer فيديوهات</li></ul>
         </div>
         <button class="btn btn-outline" onclick="openPaymentModal('premium')" data-ui="subPremium">اشترك في Premium</button>
       </div>
@@ -931,6 +933,7 @@
     <div class="footer-links">
       <a href="./bg-info/" data-i18n="navInfo">نبذة عني</a>
       <a href="./bussnies/" data-i18n="navBusiness">البزنس والسبونسر</a>
+      <a href="./privacy.html" data-ui="privacyLink">سياسة الخصوصية</a>
     </div>
     <div data-ui="footerHome">© 2026 Bondoa Home — جميع الحقوق محفوظة</div>
   </footer>
@@ -1000,7 +1003,8 @@
         chipTiers: '👑 عضويات Pro / Premium / VIP',
         qrSectionTitle: 'الروابط و QR Code (يوتيوب وكيك)',
         footerHome: '© 2026 Bondoa Home — جميع الحقوق محفوظة',
-        logoutBtn: 'الخروج من الحساب',
+        privacyLink: 'سياسة الخصوصية',
+        logoutBtn: 'خروج',
         bondoaMailBtn: 'بندق إيميل ✉️',
         adminPanelBtn: 'لوحة الأدمن',
         accountBtn: 'حسابي',
@@ -1018,8 +1022,8 @@
         premiumPrice: '175 ج.م',
         vipPrice: '350 ج.م',
         perMonth: '/ شهرياً',
-        proPerk: '✅ هيتفتحلك الفيديوهات المدفوعة فقط',
-        premiumPerk: '✅ Pro + تقدر تسجل مع Bondoa Gmaer فيديوهات',
+        proPerk: '✅ هيتفتحله الفيديوهات المدفوعة فقط',
+        premiumPerk: '✅ Pro + تقدر تسجل مع Bondoa Gamer فيديوهات',
         vipPerk: '✅ Premium + تقدر تكلم Bondoa Gamer في بندق ايميل',
         subPro: 'اشترك في Pro',
         subPremium: 'اشترك في Premium',
@@ -1061,6 +1065,7 @@
         chipTiers: '👑 Pro / Premium / VIP Tiers',
         qrSectionTitle: 'Links & QR Codes (YouTube & Kick)',
         footerHome: '© 2026 Bondoa Home — All rights reserved',
+        privacyLink: 'Privacy Policy',
         logoutBtn: 'Logout',
         bondoaMailBtn: 'Bondoa E-mail ✉️',
         adminPanelBtn: 'Admin Panel',
@@ -1081,7 +1086,7 @@
         perMonth: '/ month',
         proPerk: '✅ Unlocks paid videos only',
         premiumPerk: '✅ Pro + Record videos with Bondoa Gamer',
-        vipPerk: '✅ Premium + Direct private chat with Bondoa Gamer',
+        vipPerk: '✅ Premium + Private chat with Bondoa Gamer',
         subPro: 'Subscribe to Pro',
         subPremium: 'Subscribe to Premium',
         subVip: 'Subscribe to VIP',
@@ -1141,7 +1146,7 @@
     let activeConversationId = null;
     let activePeerUsername = null;
     let conversations = [];
-    let chatSettingsMap = {}; // chat_user_id -> is_disabled
+    let chatSettingsMap = {};
     let realtimeChannel = null;
     let pollTimer = null;
 
@@ -1237,26 +1242,17 @@
         })
         .subscribe();
 
-      // Fallback sync every 4s in case Realtime isn't enabled on the table yet
       pollTimer = setInterval(async () => {
         if (!currentUser || !document.getElementById('bondoa-mail-panel').classList.contains('open')) return;
         await fetchChatSettings();
-        if (activeConversationId) {
-          await loadMessagesForActiveChat(true);
-        }
+        if (activeConversationId) await loadMessagesForActiveChat(true);
         await loadConversationsSidebar();
       }, 4000);
     }
 
     function teardownRealtime() {
-      if (realtimeChannel) {
-        sb.removeChannel(realtimeChannel);
-        realtimeChannel = null;
-      }
-      if (pollTimer) {
-        clearInterval(pollTimer);
-        pollTimer = null;
-      }
+      if (realtimeChannel) { sb.removeChannel(realtimeChannel); realtimeChannel = null; }
+      if (pollTimer) { clearInterval(pollTimer); pollTimer = null; }
     }
 
     async function fetchChatSettings() {
@@ -1325,10 +1321,6 @@
     }
 
     function openAccountModal() {
-      if (!currentUser) {
-        window.location.href = './auth.html';
-        return;
-      }
       document.getElementById('auth-status').textContent = '';
       document.getElementById('account-modal').classList.add('open');
       if (currentUser && currentProfile) {
@@ -1408,7 +1400,6 @@
       const map = new Map();
       for (const m of (msgs || [])) {
         const key = m.chat_user_id;
-        // Always show the OTHER person's username, NEVER my own account name
         let peerLabel = '';
         if (isAdmin()) {
           peerLabel = (m.sender_role === 'user' ? m.sender_name : (m.recipient_username || ''));
@@ -1666,7 +1657,6 @@
         return;
       }
 
-      // Only VIP (or Admin) can start a chat with Bondoa Gamer
       if (isAdminName(targetUsername) && !isVipOrHigher()) {
         status.textContent = currentLang() === 'ar'
           ? 'مراسلة Bondoa Gamer متاحة لأعضاء VIP فقط 👑. اشترك في باقة VIP للبدء.'
@@ -1688,7 +1678,6 @@
         closeNewChatModal();
         await selectConversation(foundProfile.id, foundProfile.username);
       } else {
-        // Regular VIP user chats with Bondoa Gamer under their own chat_user_id
         closeNewChatModal();
         await selectConversation(currentUser.id, ADMIN_USERNAME);
       }
