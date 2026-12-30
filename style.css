@@ -238,6 +238,27 @@ html[dir="ltr"] .section-title {
   font-size: 0.85rem;
 }
 
+/* صندوق إعلان AdSense تحت الفيديوهات */
+.ad-slot-section {
+  margin: 24px 0 36px;
+}
+
+.ad-slot-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+  min-height: 110px;
+}
+
+.ad-slot-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  letter-spacing: 0.6px;
+}
+
 /* نافذة نظام الحسابات البسيطة */
 .modal-backdrop {
   display: none;
