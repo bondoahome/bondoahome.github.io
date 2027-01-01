@@ -57,7 +57,6 @@
       overflow-x: hidden;
     }
 
-    /* Navbar & Quick Menu Strip */
     nav {
       position: sticky; top: 0; z-index: 60;
       backdrop-filter: blur(18px); background: var(--bg-elevated);
@@ -80,17 +79,33 @@
     .nav-alert-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #f43f5e; margin-inline-start: 6px; }
     .tier-badge { display: inline-block; padding: 3px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: rgba(34, 211, 238, 0.16); color: var(--accent-secondary); border: 1px solid var(--accent-secondary); }
 
-    .quick-nav {
-      display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 6px;
+    .kick-live-banner {
+      display: none;
+      margin: 16px 0 8px;
+      padding: 16px 20px;
+      border-radius: 20px;
+      background: linear-gradient(90deg, rgba(244, 63, 94, 0.22), rgba(168, 85, 247, 0.22), rgba(34, 211, 238, 0.16));
+      border: 1px solid #fb7185;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 14px 36px rgba(244, 63, 94, 0.18);
     }
+    .kick-live-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #f43f5e; color: #fff; font-weight: 900; font-size: 0.8rem;
+      padding: 4px 11px; border-radius: 999px;
+    }
+
+    .quick-nav { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0 6px; align-items: center; }
     .quick-pill {
       text-decoration: none; color: var(--text-main); font-size: 0.86rem; font-weight: 700;
       padding: 8px 15px; border-radius: 999px; background: var(--bg-card);
-      border: 1px solid var(--border-subtle); transition: 0.2s;
+      border: 1px solid var(--border-subtle); transition: 0.2s; cursor: pointer;
     }
     .quick-pill:hover { border-color: var(--accent-secondary); color: var(--accent-secondary); transform: translateY(-2px); }
 
-    /* Hero */
     .hero-v2 {
       position: relative; overflow: hidden;
       background: linear-gradient(135deg, rgba(168, 85, 247, 0.18), rgba(34, 211, 238, 0.10) 55%, var(--bg-card));
@@ -104,7 +119,7 @@
     .hero-v2 h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 3.6vw, 2.65rem); font-weight: 900; }
     .hero-v2 p { margin: 0 0 18px; color: var(--text-muted); max-width: 680px; }
 
-    .section-head { display: flex; justify-content: space-between; align-items: center; margin: 36px 0 16px; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin: 36px 0 16px; }
     .section-title { display: flex; align-items: center; gap: 10px; font-size: 1.35rem; font-weight: 900; margin: 0; }
     .section-title::before { content: ""; width: 6px; height: 24px; border-radius: 999px; background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary)); }
 
@@ -126,7 +141,6 @@
     .ad-slot-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 20px; padding: 14px; text-align: center; min-height: 112px; }
     .ad-slot-label { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 8px; letter-spacing: 0.8px; }
 
-    /* Bondoa E-mail */
     .bondoa-mail-panel, .admin-panel { display: none; background: var(--wa-panel); border: 1px solid var(--wa-border); border-radius: 20px; overflow: hidden; margin: 18px 0 34px; box-shadow: var(--glass-shadow); }
     .bondoa-mail-panel.open, .admin-panel.open { display: block; }
     .admin-panel { background: var(--bg-card); border-color: var(--border-strong); padding: 22px; }
@@ -181,6 +195,18 @@
   </nav>
 
   <div class="container">
+    <!-- Kick Live Banner -->
+    <section id="kick-live-banner" class="kick-live-banner">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+        <span class="kick-live-badge">● LIVE</span>
+        <div>
+          <strong id="kick-live-title" style="display:block;font-size:1rem;" data-t="liveTitle">Bondoa Gamer بث مباشر على Kick الآن</strong>
+          <small id="kick-live-meta" style="color:var(--text-muted);">kick.com/bondoa-gamer</small>
+        </div>
+      </div>
+      <a href="https://kick.com/bondoa-gamer" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-t="watchLive">ادخل البث الآن</a>
+    </section>
+
     <div class="quick-nav">
       <a class="quick-pill" href="#videos-section" data-t="navVideos">أحدث الفيديوهات</a>
       <a class="quick-pill" href="#qr-section" data-t="navQr">QR Code</a>
@@ -242,9 +268,9 @@
         <h1 data-t="heroTitle">مرحباً بكم في Bondoa Home</h1>
         <p data-t="heroDesc">المنصة الرسمية لمتابعة أحدث مقاطع Bondoa Gamer، بثوث Kick المباشرة، والعضويات الحصرية للمشاهدين.</p>
         <div class="btn-group">
-          <a id="yt-link" href="#" target="_blank" class="btn btn-primary" data-t="btnYt">قناة يوتيوب</a>
-          <a id="kick-link" href="#" target="_blank" class="btn btn-outline" data-t="btnKick">بث Kick المباشر</a>
-          <a id="discord-link" href="#" target="_blank" class="btn btn-outline" data-t="btnDiscord">سيرفر ديسكورد</a>
+          <a id="yt-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-t="btnYt">قناة يوتيوب</a>
+          <a id="kick-link" href="https://kick.com/bondoa-gamer" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-t="btnKick">بث Kick المباشر</a>
+          <a id="discord-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-t="btnDiscord">سيرفر ديسكورد</a>
         </div>
       </div>
     </section>
@@ -254,7 +280,10 @@
     <div class="section-head"><h2 class="section-title" data-t="paidTitle">الفيديوهات المدفوعة الحصرية 🔒</h2></div>
     <div id="exclusive-section" class="locked-box"></div>
 
-    <div id="videos-section" class="section-head"><h2 class="section-title" data-t="latestTitle">أحدث الفيديوهات</h2></div>
+    <div id="videos-section" class="section-head">
+      <h2 class="section-title" data-t="latestTitle">أحدث الفيديوهات</h2>
+      <button class="quick-pill" onclick="loadYouTubeVideos(true)" data-t="refreshVideos">تحديث الفيديوهات ↻</button>
+    </div>
     <div id="videos-grid" class="videos-row"></div>
 
     <section id="videos-ad-section" class="ad-slot-section">
@@ -270,13 +299,13 @@
         <h3>YouTube QR</h3>
         <img src="Youtube BG QR.png" alt="YouTube QR" class="qr-custom-img" onload="this.style.display='block';document.getElementById('yt-qr-canvas').style.display='none';" onerror="this.style.display='none';document.getElementById('yt-qr-canvas').style.display='block';">
         <canvas id="yt-qr-canvas" width="160" height="160"></canvas>
-        <a id="yt-qr-link" href="#" target="_blank" class="btn btn-primary" style="width:100%;" data-t="btnYt">قناة يوتيوب</a>
+        <a id="yt-qr-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;" data-t="btnYt">قناة يوتيوب</a>
       </div>
       <div class="qr-card">
         <h3>Kick QR</h3>
         <img src="Kick BG QR.png" alt="Kick QR" class="qr-custom-img" onload="this.style.display='block';document.getElementById('kick-qr-canvas').style.display='none';" onerror="this.style.display='none';document.getElementById('kick-qr-canvas').style.display='block';">
         <canvas id="kick-qr-canvas" width="160" height="160"></canvas>
-        <a id="kick-qr-link" href="#" target="_blank" class="btn btn-outline" style="width:100%;" data-t="btnKick">بث Kick المباشر</a>
+        <a id="kick-qr-link" href="https://kick.com/bondoa-gamer" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width:100%;" data-t="btnKick">بث Kick المباشر</a>
       </div>
     </div>
 
@@ -376,8 +405,13 @@
 
   <script src="config.js"></script>
   <script>
-    const sb = window.supabase.createClient('https://tbaglzviinbryjijvxfk.supabase.co', 'sb_publishable_Mdue8QWxVE05QewCiVytJQ_QiYX6_s6');
+    const SUPABASE_BASE = 'https://tbaglzviinbryjijvxfk.supabase.co';
+    const sb = window.supabase.createClient(SUPABASE_BASE, 'sb_publishable_Mdue8QWxVE05QewCiVytJQ_QiYX6_s6');
     const ADMIN_EMAIL = 'rbx331@gmail.com', ADMIN_USERNAME = 'Bondoa Gamer', VODAFONE_CASH_NUMBER = '01030207577';
+    const YT_CHANNEL_ID = 'UCNOhfe2eC0kl6jTaXkXzyjg';
+    const KICK_CHANNEL_URL = 'https://kick.com/bondoa-gamer';
+    const KICK_FN_URL = `${SUPABASE_BASE}/functions/v1/kick-live`;
+
     let currentUser = null, currentProfile = null, activeConversationId = null, activePeerUsername = null, conversations = [], chatSettingsMap = {}, adsensePushed = false;
 
     const T = {
@@ -390,7 +424,7 @@
         heroTitle: 'مرحباً بكم في Bondoa Home',
         heroDesc: 'المنصة الرسمية لمتابعة أحدث مقاطع Bondoa Gamer، بثوث Kick المباشرة، والعضويات الحصرية للمشاهدين.',
         btnYt: 'قناة يوتيوب', btnKick: 'بث Kick المباشر', btnDiscord: 'سيرفر ديسكورد',
-        paidTitle: 'الفيديوهات المدفوعة الحصرية 🔒', latestTitle: 'أحدث الفيديوهات',
+        paidTitle: 'الفيديوهات المدفوعة الحصرية 🔒', latestTitle: 'أحدث الفيديوهات', refreshVideos: 'تحديث الفيديوهات ↻',
         qrTitle: 'الروابط و QR Code', plansTitle: 'العضويات والاشتراكات الشهرية',
         proPrice: '60 ج.م / شهرياً', premPrice: '175 ج.م / شهرياً', vipPrice: '350 ج.م / شهرياً',
         proPerk: '✅ فتح الفيديوهات المدفوعة الحصرية',
@@ -403,6 +437,7 @@
         privacyTitle: 'سياسة الخصوصية',
         privacyBody: 'تُستخدم Supabase لإدارة الحسابات ورسائل «بندق إيميل»، وتُعرض الإعلانات عبر Google AdSense (pub-1325421196225755) وفق سياسات Google.',
         ok: 'حسناً', about: 'نبذة عن القناة', business: 'البزنس والرعاية', watchVideo: 'مشاهدة الفيديو',
+        liveTitle: 'Bondoa Gamer بث مباشر على Kick الآن', watchLive: 'ادخل البث الآن', viewers: 'المشاهدون',
         locked: 'هذا القسم مخصص للمشتركين في باقات <strong>Pro</strong> و <strong>Premium</strong> و <strong>VIP</strong>.',
         unlocked: 'العضوية مفعّلة لحسابك',
         searchUser: 'ابحث عن اسم المستخدم...', typeMsg: 'اكتب رسالتك...',
@@ -418,7 +453,7 @@
         heroTitle: 'Welcome to Bondoa Home',
         heroDesc: 'The official hub for Bondoa Gamer videos, live Kick streams, and exclusive viewer memberships.',
         btnYt: 'YouTube Channel', btnKick: 'Kick Live', btnDiscord: 'Discord Server',
-        paidTitle: 'Exclusive Paid Videos 🔒', latestTitle: 'Latest Videos',
+        paidTitle: 'Exclusive Paid Videos 🔒', latestTitle: 'Latest Videos', refreshVideos: 'Refresh Videos ↻',
         qrTitle: 'Links & QR Codes', plansTitle: 'Monthly Memberships',
         proPrice: '60 EGP / month', premPrice: '175 EGP / month', vipPrice: '350 EGP / month',
         proPerk: '✅ Unlock exclusive paid videos',
@@ -431,6 +466,7 @@
         privacyTitle: 'Privacy Policy',
         privacyBody: 'Supabase handles accounts and Bondoa Mail messages; ads are served via Google AdSense (pub-1325421196225755) under Google policies.',
         ok: 'OK', about: 'About', business: 'Business & Sponsors', watchVideo: 'Watch Video',
+        liveTitle: 'Bondoa Gamer is LIVE on Kick now', watchLive: 'Watch Live', viewers: 'Viewers',
         locked: 'This section is available for <strong>Pro</strong>, <strong>Premium</strong>, and <strong>VIP</strong> members.',
         unlocked: 'Membership active for your account',
         searchUser: 'Search username...', typeMsg: 'Type your message...',
@@ -471,11 +507,12 @@
       for (let r = 0; r < s; r++) for (let col = 0; col < s; col++) if ((((h >>> ((r * s + col) % 31)) ^ (r * 13 + col * 7)) & 1) === 1) ctx.fillRect(col * cell, r * cell, cell, cell);
     }
 
-    const ytUrl = SITE_CONFIG?.links?.youtubeMain || 'https://youtube.com', kickUrl = SITE_CONFIG?.links?.kick || 'https://kick.com', discordUrl = SITE_CONFIG?.links?.discord || 'https://discord.com';
-    ['yt-link','yt-qr-link'].forEach(id => document.getElementById(id).href = ytUrl);
-    ['kick-link','kick-qr-link'].forEach(id => document.getElementById(id).href = kickUrl);
+    const ytUrl = `https://www.youtube.com/channel/${YT_CHANNEL_ID}`;
+    const discordUrl = SITE_CONFIG?.links?.discord || 'https://discord.com';
+    ['yt-link','yt-qr-link'].forEach(id => { const el = document.getElementById(id); if (el) el.href = ytUrl; });
+    ['kick-link','kick-qr-link'].forEach(id => { const el = document.getElementById(id); if (el) { el.href = KICK_CHANNEL_URL; el.target = '_blank'; el.rel = 'noopener noreferrer'; } });
     document.getElementById('discord-link').href = discordUrl;
-    drawMatrixQR('yt-qr-canvas', ytUrl); drawMatrixQR('kick-qr-canvas', kickUrl);
+    drawMatrixQR('yt-qr-canvas', ytUrl); drawMatrixQR('kick-qr-canvas', KICK_CHANNEL_URL);
 
     function initAdSenseSlot() {
       if (adsensePushed) return;
@@ -647,21 +684,90 @@
     async function approveReq(id, uid, tier) { await sb.from('profiles').update({ tier, tier_expires_at: new Date(Date.now() + 30*86400000).toISOString() }).eq('id', uid); await sb.from('bondoa_emails').update({ status: 'approved' }).eq('id', id); await loadAdminRequests(); await refreshSession(); }
     async function delReq(id) { await sb.from('bondoa_emails').delete().eq('id', id); await loadAdminRequests(); }
 
-    async function loadYouTubeVideos() {
-      const grid = document.getElementById('videos-grid'), d = T[getLang()] || T.ar;
+    function renderVideoCards(items, d) {
+      const grid = document.getElementById('videos-grid');
+      grid.innerHTML = items.map(e => `
+        <div class="video-card">
+          ${e.vid ? `<img src="https://i.ytimg.com/vi/${e.vid}/hqdefault.jpg" alt="${escapeHtml(e.title)}" loading="lazy">` : ''}
+          <div class="video-body">
+            <h3>${escapeHtml(e.title)}</h3>
+            <a href="${e.link}" target="_blank" rel="noopener noreferrer" class="btn btn-outline video-link">${d.watchVideo}</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function loadYouTubeVideos(forceRefresh = false) {
+      const d = T[getLang()] || T.ar;
+      const cacheKey = `yt_cache_${YT_CHANNEL_ID}`;
+      const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${YT_CHANNEL_ID}`;
+
+      if (!forceRefresh) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+          if (cached && Date.now() - cached.ts < 15 * 60 * 1000 && Array.isArray(cached.items) && cached.items.length) {
+            renderVideoCards(cached.items, d);
+          }
+        } catch (_) {}
+      }
+
+      const endpoints = [
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(feedUrl)}`,
+        `https://corsproxy.io/?${encodeURIComponent(feedUrl)}`
+      ];
+
       try {
-        const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?channel_id=${SITE_CONFIG?.youtubeChannelId || ''}`)}`);
-        const entries = Array.from(new DOMParser().parseFromString(await res.text(), 'text/xml').querySelectorAll('entry')).slice(0, 8);
-        grid.innerHTML = entries.map(e => {
-          const t = e.querySelector('title')?.textContent || '', l = e.querySelector('link')?.getAttribute('href') || '#', vid = e.querySelector('yt\\:videoId, videoId')?.textContent || '';
-          return `<div class="video-card">${vid ? `<img src="https://i.ytimg.com/vi/${vid}/hqdefault.jpg" alt="${escapeHtml(t)}">` : ''}<div class="video-body"><h3>${escapeHtml(t)}</h3><a href="${l}" target="_blank" class="btn btn-outline video-link">${d.watchVideo}</a></div></div>`;
-        }).join('');
-      } catch (_) { grid.innerHTML = `<div class="video-card"><div class="video-body"><h3>Bondoa Gamer</h3><a href="${ytUrl}" target="_blank" class="btn btn-outline video-link">${d.btnYt}</a></div></div>`; }
+        const xmlText = await Promise.any(endpoints.map(async (url) => {
+          const r = await fetch(url, { cache: 'no-store' });
+          if (!r.ok) throw new Error('bad status');
+          const txt = await r.text();
+          if (!txt.includes('<entry')) throw new Error('empty feed');
+          return txt;
+        }));
+
+        const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+        const items = Array.from(doc.querySelectorAll('entry')).slice(0, 8).map(entry => ({
+          title: entry.querySelector('title')?.textContent || '',
+          link: entry.querySelector('link')?.getAttribute('href') || '#',
+          vid: entry.querySelector('yt\\:videoId, videoId')?.textContent || ''
+        }));
+
+        if (items.length) {
+          localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), items }));
+          renderVideoCards(items, d);
+        }
+      } catch (_) {
+        const grid = document.getElementById('videos-grid');
+        if (!grid.innerHTML.trim()) {
+          grid.innerHTML = `<div class="video-card"><div class="video-body"><h3>Bondoa Gamer</h3><a href="${ytUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline video-link">${d.btnYt}</a></div></div>`;
+        }
+      }
       initAdSenseSlot();
+    }
+
+    async function checkKickLive() {
+      const banner = document.getElementById('kick-live-banner');
+      if (!banner) return;
+      const d = T[getLang()] || T.ar;
+      try {
+        const res = await fetch(KICK_FN_URL, { cache: 'no-store' });
+        const data = await res.json();
+        if (data?.isLive) {
+          document.getElementById('kick-live-title').textContent = data.title || d.liveTitle;
+          document.getElementById('kick-live-meta').textContent = data.viewerCount ? `${d.viewers}: ${data.viewerCount}` : 'kick.com/bondoa-gamer';
+          banner.style.display = 'flex';
+        } else {
+          banner.style.display = 'none';
+        }
+      } catch (_) {
+        banner.style.display = 'none';
+      }
     }
 
     setLang(getLang());
     refreshSession();
+    checkKickLive();
+    setInterval(checkKickLive, 60000);
     window.addEventListener('load', () => setTimeout(initAdSenseSlot, 400));
   </script>
 </body>
