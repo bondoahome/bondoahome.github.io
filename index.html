@@ -14,26 +14,27 @@
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1325421196225755" crossorigin="anonymous"></script>
   <style>
     :root, [data-theme="dark"] {
-      --bg-dark: #080613;
-      --bg-elevated: rgba(16, 12, 32, 0.88);
-      --bg-card: rgba(26, 20, 50, 0.86);
+      --bg-dark: #070512;
+      --bg-elevated: rgba(16, 12, 34, 0.9);
+      --bg-card: rgba(25, 19, 52, 0.88);
       --text-main: #f6f4ff;
-      --text-muted: #b2a8d6;
-      --border-subtle: rgba(167, 139, 250, 0.24);
-      --border-strong: rgba(34, 211, 238, 0.6);
+      --text-muted: #b5abd8;
+      --border-subtle: rgba(167, 139, 250, 0.25);
+      --border-strong: rgba(34, 211, 238, 0.65);
       --accent-primary: #a855f7;
       --accent-secondary: #22d3ee;
       --accent-gold: #fbbf24;
-      --glass-shadow: 0 18px 44px rgba(3, 1, 12, 0.6);
-      --hard-shadow: 0 6px 0 rgba(0, 0, 0, 0.4);
-      --dot: rgba(167, 139, 250, 0.13);
+      --accent-live: #fb7185;
+      --glass-shadow: 0 20px 48px rgba(3, 1, 12, 0.65);
+      --hard-shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+      --dot: rgba(167, 139, 250, 0.14);
       --wa-bg: #0e0b1d; --wa-panel: #16122b; --wa-header: #221c42; --wa-border: rgba(167, 139, 250, 0.2);
       --wa-incoming: #251f47; --wa-outgoing: #4c1d95; --wa-input: #2d2554; --wa-accent: #9333ea;
     }
     [data-theme="light"] {
       --bg-dark: #f4f1ff;
-      --bg-elevated: rgba(255, 255, 255, 0.94);
-      --bg-card: rgba(255, 255, 255, 0.97);
+      --bg-elevated: rgba(255, 255, 255, 0.95);
+      --bg-card: rgba(255, 255, 255, 0.98);
       --text-main: #15102b;
       --text-muted: #594f7a;
       --border-subtle: rgba(109, 40, 217, 0.2);
@@ -41,6 +42,7 @@
       --accent-primary: #7e22ce;
       --accent-secondary: #0891b2;
       --accent-gold: #d97706;
+      --accent-live: #e11d48;
       --glass-shadow: 0 14px 34px rgba(21, 16, 43, 0.09);
       --hard-shadow: 0 6px 0 rgba(76, 29, 149, 0.16);
       --dot: rgba(109, 40, 217, 0.12);
@@ -55,23 +57,24 @@
       font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; line-height: 1.7;
       background:
         radial-gradient(var(--dot) 1.2px, transparent 1.4px) 0 0 / 26px 26px,
-        radial-gradient(900px 520px at 10% -6%, rgba(168, 85, 247, 0.26), transparent 60%),
-        radial-gradient(850px 500px at 92% 4%, rgba(34, 211, 238, 0.2), transparent 60%),
+        radial-gradient(920px 540px at 10% -6%, rgba(168, 85, 247, 0.28), transparent 60%),
+        radial-gradient(880px 520px at 92% 4%, rgba(34, 211, 238, 0.22), transparent 60%),
         var(--bg-dark);
       background-attachment: fixed; overflow-x: hidden;
     }
     h1, h2, h3 { font-family: 'Lalezar', 'Cairo', sans-serif; font-weight: 400; line-height: 1.25; }
     button, input, select, textarea { font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; }
     a { color: inherit; }
-    .container { width: min(1180px, 92%); margin: 0 auto; padding-bottom: 24px; }
+    .container { width: min(1180px, 92%); margin: 0 auto; padding-bottom: 28px; }
 
     .btn, .account-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      font-weight: 800; font-size: 0.95rem; text-decoration: none; cursor: pointer;
+      font-weight: 800; font-size: 0.94rem; text-decoration: none; cursor: pointer;
       padding: 10px 20px; border-radius: 14px; border: 2px solid transparent;
-      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.2s, color 0.2s;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.2s, color 0.2s;
     }
-    .btn-primary { color: #fff; background: linear-gradient(135deg, var(--accent-primary), #6d28d9); box-shadow: 0 5px 0 #3b1480; }
+    .btn-primary { color: #fff; background: linear-gradient(135deg, var(--accent-primary), #6d28d9); box-shadow: 0 5px 0 #3b1480, 0 12px 24px rgba(168,85,247,0.3); }
+    .btn-cyan { color: #05121a; background: linear-gradient(135deg, var(--accent-secondary), #38bdf8); box-shadow: 0 5px 0 #0e7490; }
     .btn-outline { color: var(--text-main); background: var(--bg-card); border-color: var(--border-subtle); box-shadow: 0 5px 0 rgba(0,0,0,0.28); }
     .btn-outline:hover, .account-btn:hover { border-color: var(--accent-secondary); color: var(--accent-secondary); }
     .btn:hover { transform: translateY(-2px); }
@@ -99,14 +102,15 @@
     .kick-live-banner {
       display: none; margin: 18px 0 8px; padding: 16px 22px; border-radius: 20px;
       background: linear-gradient(90deg, rgba(244,63,94,0.24), rgba(168,85,247,0.22), rgba(34,211,238,0.14));
-      border: 2px solid #fb7185; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      border: 2px solid var(--accent-live); align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
       box-shadow: var(--hard-shadow);
     }
-    .kick-live-badge { display: inline-flex; align-items: center; gap: 6px; background: #f43f5e; color: #fff; font-weight: 900; font-size: 0.8rem; padding: 4px 12px; border-radius: 999px; }
+    .kick-live-badge { display: inline-flex; align-items: center; gap: 6px; background: #f43f5e; color: #fff; font-weight: 900; font-size: 0.8rem; padding: 4px 12px; border-radius: 999px; animation: pulseLive 1.5s infinite; }
+    @keyframes pulseLive { 0%,100% { box-shadow: 0 0 0 0 rgba(244,63,94,0.65); } 50% { box-shadow: 0 0 0 9px rgba(244,63,94,0); } }
 
     .hero-v2 {
       position: relative; overflow: hidden;
-      background: linear-gradient(135deg, rgba(168,85,247,0.22), rgba(34,211,238,0.1) 55%, var(--bg-card));
+      background: linear-gradient(135deg, rgba(168,85,247,0.24), rgba(34,211,238,0.12) 55%, var(--bg-card));
       border: 2px solid var(--border-subtle); border-radius: 30px; padding: 36px 34px; margin: 16px 0 22px;
       box-shadow: var(--hard-shadow), var(--glass-shadow);
       display: grid; grid-template-columns: 176px 1fr; gap: 28px; align-items: center;
@@ -115,9 +119,9 @@
     .hero-logo-banner { width: 170px; height: 170px; border-radius: 32px; object-fit: cover; margin: 0 auto; border: 3px solid var(--accent-secondary); box-shadow: 8px 8px 0 var(--accent-primary); transform: rotate(-3deg); }
     .hero-kicker { display: inline-flex; font-size: 0.78rem; font-weight: 900; color: var(--accent-gold); background: rgba(251,191,36,0.14); border: 1px solid rgba(251,191,36,0.4); padding: 4px 14px; border-radius: 999px; margin-bottom: 10px; }
     .hero-v2 h1 { margin: 0 0 8px; font-size: clamp(2.1rem, 4.5vw, 3.3rem); }
-    .hero-v2 p { margin: 0 0 18px; color: var(--text-muted); max-width: 640px; }
+    .hero-v2 p { margin: 0 0 18px; color: var(--text-muted); max-width: 660px; }
 
-    /* قوائم التبويب (شبيهة بالصورة) */
+    /* قوائم التبويب */
     .hub-tabs-bar {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
       background: var(--bg-elevated); border: 2px solid var(--border-subtle); border-radius: 20px;
@@ -135,23 +139,52 @@
       border-color: var(--accent-secondary); box-shadow: 0 4px 0 #3b1480;
     }
     .hub-panel { display: none; }
-    .hub-panel.active { display: block; }
+    .hub-panel.active { display: block; animation: fadeTab 0.22s ease; }
+    @keyframes fadeTab { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
     .section-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin: 28px 0 16px; }
     .section-title { display: flex; align-items: center; gap: 12px; font-size: 1.6rem; margin: 0; }
     .section-title::before { content: ""; width: 8px; height: 28px; border-radius: 999px; background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary)); }
 
     .videos-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
-    .video-card { background: var(--bg-card); border: 2px solid var(--border-subtle); border-radius: 20px; overflow: hidden; box-shadow: var(--hard-shadow); display: flex; flex-direction: column; }
+    .video-card { background: var(--bg-card); border: 2px solid var(--border-subtle); border-radius: 20px; overflow: hidden; box-shadow: var(--hard-shadow); display: flex; flex-direction: column; transition: transform 0.2s, border-color 0.2s; }
+    .video-card:hover { transform: translateY(-4px); border-color: var(--accent-secondary); }
     .video-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--bg-dark); }
     .video-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: space-between; }
     .video-body h3 { margin: 0; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 0.98rem; line-height: 1.55; }
     .video-link { width: 100%; padding: 8px 14px; }
 
-    .showcase-card, .qr-card, .plan-card, .locked-box, .sub-status-banner {
+    /* كروت المتجر واللعبة */
+    .showcase-hero {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      padding: 24px 26px; border-radius: 24px; margin-bottom: 20px;
+      background: linear-gradient(135deg, rgba(168,85,247,0.2), rgba(34,211,238,0.12), var(--bg-card));
+      border: 2px solid var(--border-strong); box-shadow: var(--hard-shadow);
+    }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; }
+    .filter-pill {
+      padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; cursor: pointer;
+      background: var(--bg-card); color: var(--text-muted); border: 2px solid var(--border-subtle);
+    }
+    .filter-pill.active { color: #06121a; background: var(--accent-secondary); border-color: var(--accent-secondary); }
+
+    .drop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+    .drop-card {
+      background: var(--bg-card); border: 2px solid var(--border-subtle); border-radius: 22px;
+      padding: 20px; box-shadow: var(--hard-shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .drop-card:hover { transform: translateY(-4px); border-color: var(--accent-secondary); }
+    .drop-tag { display: inline-block; width: fit-content; font-size: 0.74rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: rgba(251,191,36,0.16); color: var(--accent-gold); border: 1px solid rgba(251,191,36,0.4); }
+    .drop-tag.cyan { background: rgba(34,211,238,0.16); color: var(--accent-secondary); border-color: rgba(34,211,238,0.45); }
+    .drop-price { font-family: 'Lalezar', 'Cairo', sans-serif; font-size: 1.5rem; color: var(--accent-secondary); }
+    .stat-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .stat-box { background: var(--bg-card); border: 2px solid var(--border-subtle); border-radius: 18px; padding: 16px; text-align: center; box-shadow: var(--hard-shadow); }
+    .stat-num { font-family: 'Lalezar', 'Cairo', sans-serif; font-size: 1.8rem; color: var(--accent-gold); line-height: 1.1; }
+
+    .qr-card, .plan-card, .locked-box, .sub-status-banner {
       background: var(--bg-card); border: 2px solid var(--border-subtle); border-radius: 22px; padding: 26px; box-shadow: var(--hard-shadow), var(--glass-shadow);
     }
-    .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 16px; }
     .links-qr-grid, .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-bottom: 24px; }
     .qr-card { align-items: center; text-align: center; display: flex; flex-direction: column; gap: 14px; }
     .qr-card img.qr-custom-img { width: 185px; height: 215px; object-fit: contain; border-radius: 16px; }
@@ -159,6 +192,7 @@
     .plan-card { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
     .plan-card.featured { border-color: var(--accent-gold); background: linear-gradient(160deg, rgba(251,191,36,0.14), var(--bg-card) 62%); }
     .plan-price { font-family: 'Lalezar', 'Cairo', sans-serif; font-size: 2.1rem; color: var(--accent-secondary); margin: 6px 0 12px; }
+    .plan-card.featured .plan-price { color: var(--accent-gold); }
     .plan-list { list-style: none; padding: 0; margin: 0; color: var(--text-muted); display: flex; flex-direction: column; gap: 8px; }
     .locked-box { border-style: dashed; border-color: var(--border-strong); text-align: center; color: var(--text-muted); }
     .sub-status-banner { display: none; margin-bottom: 22px; border-color: var(--border-strong); }
@@ -250,7 +284,7 @@
         <div class="btn-group">
           <a id="yt-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-t="btnYt">قناة يوتيوب</a>
           <a id="kick-link" href="https://kick.com/bondoa-gamer" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-t="btnKick">بث Kick المباشر</a>
-          <a href="https://whatsapp.com/channel/0029Vb9zBFb6rsQnsS3x2x1k" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-t="btnStore">Bondoa Store</a>
+          <a href="https://whatsapp.com/channel/0029Vb9zBFb6rsQnsS3x2x1k" target="_blank" rel="noopener noreferrer" class="btn btn-cyan" data-t="btnStore">Bondoa Store</a>
           <a href="https://www.youtube.com/@TheAttackTD" target="_blank" rel="noopener noreferrer" class="btn btn-outline">TATD YouTube</a>
         </div>
       </div>
@@ -280,44 +314,43 @@
 
     <!-- Tab 2: Shop News (Bondoa Store) -->
     <section id="tab-panel-shop" class="hub-panel">
-      <div class="showcase-card">
-        <h2 class="section-title" style="margin-bottom:10px;" data-t="shopTitle">أخبار متجر Bondoa Store</h2>
-        <p style="color:var(--text-muted);margin:0 0 16px;" data-t="shopDesc">المتجر الرسمي لـ Bondoa Gamer على واتساب — تابع العروض، التوافر، وطلبات الشراء مباشرة من القناة.</p>
-        <div class="btn-group">
-          <a href="https://whatsapp.com/channel/0029Vb9zBFb6rsQnsS3x2x1k" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-t="openStore">افتح قناة Bondoa Store ↗</a>
+      <div class="showcase-hero">
+        <div>
+          <span class="drop-tag cyan" data-t="shopBadge">WHATSAPP OFFICIAL CHANNEL</span>
+          <h2 class="section-title" style="margin-top:8px;" data-t="shopTitle">أخبار متجر Bondoa Store</h2>
+          <p style="color:var(--text-muted);margin:6px 0 0;max-width:620px;" data-t="shopDesc">المتجر الرسمي لـ Bondoa Gamer على واتساب — تابع العروض، التوافر، وطلبات الشراء مباشرة من القناة.</p>
         </div>
-        <div class="showcase-grid">
-          <div class="admin-card">
-            <strong data-t="shopCard1Title">📢 إعلانات العروض والدفعات</strong>
-            <p style="color:var(--text-muted);margin:6px 0 0;" data-t="shopCard1Desc">كل الأخبار الجديدة بتنزل أولاً على قناة واتساب Bondoa Store.</p>
-          </div>
-          <div class="admin-card">
-            <strong data-t="shopCard2Title">⚡ طلب سريع وتأكيد</strong>
-            <p style="color:var(--text-muted);margin:6px 0 0;" data-t="shopCard2Desc">ادخل القناة في تاب جديدة وشوف أحدث المنشورات والتفاصيل.</p>
-          </div>
-        </div>
+        <a href="https://whatsapp.com/channel/0029Vb9zBFb6rsQnsS3x2x1k" target="_blank" rel="noopener noreferrer" class="btn btn-cyan" data-t="openStore">افتح قناة Bondoa Store ↗</a>
       </div>
+
+      <div class="filter-pills">
+        <button class="filter-pill active" onclick="filterShopDrops('all', this)" data-t="filterAll">الكل</button>
+        <button class="filter-pill" onclick="filterShopDrops('drop', this)" data-t="filterDrops">دفعات جديدة</button>
+        <button class="filter-pill" onclick="filterShopDrops('offer', this)" data-t="filterOffers">عروض خاصة</button>
+      </div>
+
+      <div id="shop-drops-grid" class="drop-grid"></div>
     </section>
 
     <!-- Tab 3: TATD (The Attack Tower Defense) -->
     <section id="tab-panel-tatd" class="hub-panel">
-      <div class="showcase-card">
-        <h2 class="section-title" style="margin-bottom:10px;">TATD — The Attack Tower Defense</h2>
-        <p style="color:var(--text-muted);margin:0 0 16px;" data-t="tatdDesc">القناة الرسمية للعبة The Attack Tower Defense — تسريبات، عروض، وأخبار التحديثات.</p>
-        <div class="btn-group">
-          <a href="https://www.youtube.com/@TheAttackTD" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-t="openTatd">افتح قناة @TheAttackTD ↗</a>
+      <div class="showcase-hero">
+        <div>
+          <span class="drop-tag" data-t="tatdBadge">WINTER LAUNCH • JAN 14, 2027</span>
+          <h2 class="section-title" style="margin-top:8px;">TATD — The Attack Tower Defense</h2>
+          <p style="color:var(--text-muted);margin:6px 0 0;max-width:620px;" data-t="tatdDesc">القناة الرسمية للعبة The Attack Tower Defense — تسريبات، عروض، وأخبار التحديثات.</p>
         </div>
-        <div class="showcase-grid">
-          <div class="admin-card">
-            <strong data-t="tatdCard1Title">🗼 جزر القصة والطور اللانهائي</strong>
-            <p style="color:var(--text-muted);margin:6px 0 0;" data-t="tatdCard1Desc">تابع استعراضات الوحدات، التطويرات، والأحداث الموسمية.</p>
-          </div>
-          <div class="admin-card">
-            <strong data-t="tatdCard2Title">🎬 مقاطع وتسريبات رسمية</strong>
-            <p style="color:var(--text-muted);margin:6px 0 0;" data-t="tatdCard2Desc">كل الفيديوهات الجديدة تُنشر على قناة TATD الرسمية في يوتيوب.</p>
-          </div>
-        </div>
+        <a href="https://www.youtube.com/@TheAttackTD" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-t="openTatd">افتح قناة @TheAttackTD ↗</a>
       </div>
+
+      <div class="stat-strip">
+        <div class="stat-box"><div class="stat-num">10</div><div style="color:var(--text-muted);font-size:0.88rem;" data-t="statIslands">جزر Story Mode</div></div>
+        <div class="stat-box"><div class="stat-num">∞</div><div style="color:var(--text-muted);font-size:0.88rem;">Infinity Mode</div></div>
+        <div class="stat-box"><div class="stat-num">5x</div><div style="color:var(--text-muted);font-size:0.88rem;" data-t="statSpeed">سرعات لعب (2x/3x/5x)</div></div>
+        <div class="stat-box"><div class="stat-num">Pity</div><div style="color:var(--text-muted);font-size:0.88rem;" data-t="statSys">Summon &amp; Blessings</div></div>
+      </div>
+
+      <div id="tatd-features-grid" class="drop-grid"></div>
     </section>
 
     <section id="bondoa-mail-panel" class="bondoa-mail-panel">
@@ -502,7 +535,20 @@
     const STORE_WHATSAPP_URL = 'https://whatsapp.com/channel/0029Vb9zBFb6rsQnsS3x2x1k';
     const TATD_YT_URL = 'https://www.youtube.com/@TheAttackTD';
 
-    let currentUser = null, currentProfile = null, activeConversationId = null, activePeerUsername = null, conversations = [], chatSettingsMap = {}, adsensePushed = false;
+    const SHOP_DROPS = [
+      { kind: 'drop', tagAr: 'دفعة جديدة', tagEn: 'NEW DROP', titleAr: 'حسابات وخدمات الجيمنج', titleEn: 'Gaming Drops & Packs', descAr: 'أحدث الدفعات المتاحة مع تأكيد فوري داخل قناة واتساب Bondoa Store.', descEn: 'Fresh batches with instant confirmation inside Bondoa Store WhatsApp.', priceAr: 'حسب التوافر', priceEn: 'Live Stock' },
+      { kind: 'offer', tagAr: 'عرض أعضاء', tagEn: 'MEMBER DEAL', titleAr: 'باقات VIP وخصومات المتابعين', titleEn: 'VIP Bundles & Perks', descAr: 'أولوية الحجز والعروض الموسمية بتنزل أولاً في القناة.', descEn: 'Priority claims and seasonal deals drop first in the channel.' },
+      { kind: 'drop', tagAr: 'تحديث مخزون', tagEn: 'RESTOCK', titleAr: 'تنبيهات التوافر الفوري', titleEn: 'Instant Restock Alerts', descAr: 'فعّل إشعارات قناة واتساب عشان تلحق الكميات المحدودة.', descEn: 'Enable channel notifications to catch limited stock.' }
+    ];
+
+    const TATD_FEATURES = [
+      { kind: 'cyan', tagAr: 'Story Mode', tagEn: '10 ISLANDS', titleAr: '10 جزر قصة متدرجة', titleEn: '10 Progressive Story Islands', descAr: 'موجات أعداء متنوعة، زعماء، ومكافآت فتح التطويرات.' },
+      { kind: 'gold', tagAr: 'Endgame', tagEn: 'ENDLESS', titleAr: 'Infinity Mode', titleEn: 'Infinity Mode', descAr: 'اختبر أقوى تشكيلاتك في صمود لا نهائي وتنافس على القمة.' },
+      { kind: 'cyan', tagAr: 'Gacha', tagEn: 'SUMMON', titleAr: 'Summon & Pity System', titleEn: 'Summon & Pity System', descAr: 'نظام استدعاء بضمان Pity مع أرواح أنمي مخصصة.' },
+      { kind: 'gold', tagAr: 'Power Up', tagEn: 'UPGRADES', titleAr: 'Evolve & Blessing Traits', titleEn: 'Evolve & Blessing Traits', descAr: 'طوّر وحداتك وافتح سرعات 2x و3x و5x مع حدث الشتاء.' }
+    ];
+
+    let currentUser = null, currentProfile = null, activeConversationId = null, activePeerUsername = null, conversations = [], chatSettingsMap = {}, adsensePushed = false, currentShopFilter = 'all';
 
     const T = {
       ar: {
@@ -515,12 +561,11 @@
         heroDesc: 'المنصة الرسمية لمتابعة مقاطع Bondoa Gamer، أخبار متجر Bondoa Store، وتحديثات لعبة TATD.',
         btnYt: 'قناة يوتيوب', btnKick: 'بث Kick المباشر', btnStore: 'Bondoa Store',
         paidTitle: 'الفيديوهات المدفوعة الحصرية 🔒', latestTitle: 'أحدث الفيديوهات', refreshVideos: 'تحديث الفيديوهات ↻',
-        shopTitle: 'أخبار متجر Bondoa Store', shopDesc: 'المتجر الرسمي لـ Bondoa Gamer على واتساب — تابع العروض، التوافر، وطلبات الشراء مباشرة من القناة.',
-        openStore: 'افتح قناة Bondoa Store ↗', shopCard1Title: '📢 إعلانات العروض والدفعات', shopCard1Desc: 'كل الأخبار الجديدة بتنزل أولاً على قناة واتساب Bondoa Store.',
-        shopCard2Title: '⚡ طلب سريع وتأكيد', shopCard2Desc: 'ادخل القناة في تاب جديدة وشوف أحدث المنشورات والتفاصيل.',
-        tatdDesc: 'القناة الرسمية للعبة The Attack Tower Defense — تسريبات، عروض، وأخبار التحديثات.',
-        openTatd: 'افتح قناة @TheAttackTD ↗', tatdCard1Title: '🗼 جزر القصة والطور اللانهائي', tatdCard1Desc: 'تابع استعراضات الوحدات، التطويرات، والأحداث الموسمية.',
-        tatdCard2Title: '🎬 مقاطع وتسريبات رسمية', tatdCard2Desc: 'كل الفيديوهات الجديدة تُنشر على قناة TATD الرسمية في يوتيوب.',
+        shopBadge: 'قناة واتساب الرسمية', shopTitle: 'أخبار متجر Bondoa Store',
+        shopDesc: 'المتجر الرسمي لـ Bondoa Gamer على واتساب — تابع العروض، التوافر، وطلبات الشراء مباشرة من القناة.',
+        openStore: 'افتح قناة Bondoa Store ↗', filterAll: 'الكل', filterDrops: 'دفعات جديدة', filterOffers: 'عروض خاصة',
+        tatdBadge: 'إطلاق الشتاء • 14 يناير 2027', tatdDesc: 'القناة الرسمية للعبة The Attack Tower Defense — تسريبات، عروض، وأخبار التحديثات.',
+        openTatd: 'افتح قناة @TheAttackTD ↗', statIslands: 'جزر Story Mode', statSpeed: 'سرعات لعب (2x/3x/5x)', statSys: 'Summon & Blessings',
         qrTitle: 'الروابط و QR Code', plansTitle: 'العضويات والاشتراكات الشهرية',
         proPrice: '60 ج.م / شهرياً', premPrice: '175 ج.م / شهرياً', vipPrice: '350 ج.م / شهرياً',
         proPerk: '✅ فتح الفيديوهات المدفوعة الحصرية', premPerk: '✅ مزايا Pro + إمكانية التسجيل في فيديوهات القناة', vipPerk: '✅ مزايا Premium + مراسلة مباشرة عبر بندق إيميل',
@@ -545,12 +590,11 @@
         heroDesc: 'Official hub for Bondoa Gamer videos, Bondoa Store news, and TATD updates.',
         btnYt: 'YouTube Channel', btnKick: 'Kick Live', btnStore: 'Bondoa Store',
         paidTitle: 'Exclusive Paid Videos 🔒', latestTitle: 'Latest Videos', refreshVideos: 'Refresh Videos ↻',
-        shopTitle: 'Bondoa Store News', shopDesc: 'Official WhatsApp channel for Bondoa Store — check drops, stock, and updates directly.',
-        openStore: 'Open Bondoa Store ↗', shopCard1Title: '📢 Drop & Stock Alerts', shopCard1Desc: 'New store announcements go straight to the Bondoa Store WhatsApp channel.',
-        shopCard2Title: '⚡ Fast Access', shopCard2Desc: 'Open the channel in a new tab to browse the latest posts.',
-        tatdDesc: 'Official channel for The Attack Tower Defense — leaks, trailers, and update news.',
-        openTatd: 'Open @TheAttackTD ↗', tatdCard1Title: '🗼 Story & Infinity Mode', tatdCard1Desc: 'Follow unit showcases, evolutions, and seasonal events.',
-        tatdCard2Title: '🎬 Official Clips & Leaks', tatdCard2Desc: 'All new TATD videos are published on the official YouTube channel.',
+        shopBadge: 'WHATSAPP OFFICIAL CHANNEL', shopTitle: 'Bondoa Store News',
+        shopDesc: 'Official WhatsApp channel for Bondoa Store — check drops, stock, and updates directly.',
+        openStore: 'Open Bondoa Store ↗', filterAll: 'All', filterDrops: 'New Drops', filterOffers: 'Special Deals',
+        tatdBadge: 'WINTER LAUNCH • JAN 14, 2027', tatdDesc: 'Official channel for The Attack Tower Defense — leaks, trailers, and update news.',
+        openTatd: 'Open @TheAttackTD ↗', statIslands: 'Story Mode Islands', statSpeed: 'Speeds (2x/3x/5x)', statSys: 'Summon & Blessings',
         qrTitle: 'Links & QR Codes', plansTitle: 'Monthly Memberships',
         proPrice: '60 EGP / month', premPrice: '175 EGP / month', vipPrice: '350 EGP / month',
         proPerk: '✅ Unlock exclusive paid videos', premPerk: '✅ Pro perks + chance to join channel videos', vipPerk: '✅ Premium perks + direct chat via Bondoa Mail',
@@ -566,6 +610,45 @@
         emailPh: 'Email', passPh: 'Password', targetPh: 'Username (e.g. Bondoa Gamer)', senderPh: 'Your name or username', fromPh: 'Vodafone Cash sender number'
       }
     };
+
+    function renderShopDrops() {
+      const lang = getLang(), d = T[lang] || T.ar;
+      const items = SHOP_DROPS.filter(x => currentShopFilter === 'all' || x.kind === currentShopFilter);
+      document.getElementById('shop-drops-grid').innerHTML = items.map(x => `
+        <div class="drop-card">
+          <div>
+            <span class="drop-tag ${x.kind === 'drop' ? 'cyan' : ''}">${escapeHtml(lang === 'ar' ? x.tagAr : x.tagEn)}</span>
+            <h3 style="margin:10px 0 6px;font-size:1.35rem;">${escapeHtml(lang === 'ar' ? x.titleAr : x.titleEn)}</h3>
+            <p style="color:var(--text-muted);margin:0;">${escapeHtml(lang === 'ar' ? x.descAr : x.descEn)}</p>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="drop-price">${escapeHtml(x.priceAr ? (lang === 'ar' ? x.priceAr : x.priceEn) : 'Bondoa Store')}</span>
+            <a href="${STORE_WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${d.openStore}</a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterShopDrops(kind, btn) {
+      currentShopFilter = kind;
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderShopDrops();
+    }
+
+    function renderTatdFeatures() {
+      const lang = getLang(), d = T[lang] || T.ar;
+      document.getElementById('tatd-features-grid').innerHTML = TATD_FEATURES.map(x => `
+        <div class="drop-card">
+          <div>
+            <span class="drop-tag ${x.kind === 'cyan' ? 'cyan' : ''}">${escapeHtml(lang === 'ar' ? x.tagAr : x.tagEn)}</span>
+            <h3 style="margin:10px 0 6px;font-size:1.35rem;">${escapeHtml(lang === 'ar' ? x.titleAr : x.titleEn)}</h3>
+            <p style="color:var(--text-muted);margin:0;">${escapeHtml(x.descAr)}</p>
+          </div>
+          <a href="${TATD_YT_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${d.openTatd}</a>
+        </div>
+      `).join('');
+    }
 
     function switchHubTab(tab) {
       const map = { gamer: 'tab-panel-gamer', shop: 'tab-panel-shop', tatd: 'tab-panel-tatd' };
@@ -588,6 +671,8 @@
       const d = T[lang] || T.ar;
       document.querySelectorAll('[data-t]').forEach(el => { const k = el.getAttribute('data-t'); if (d[k]) el.textContent = d[k]; });
       document.querySelectorAll('[data-tp]').forEach(el => { const k = el.getAttribute('data-tp'); if (d[k]) el.placeholder = d[k]; });
+      renderShopDrops();
+      renderTatdFeatures();
       renderMemberPerks(currentProfile?.tier || 'free');
       renderContactsSidebar();
       loadYouTubeVideos();
