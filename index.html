@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="dark">
+<html lang="ar" dir="rtl" data-theme="dark" data-perf="auto">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,8 +15,8 @@
   <style>
     :root, [data-theme="dark"] {
       --bg-dark: #070512;
-      --bg-elevated: rgba(16, 12, 34, 0.9);
-      --bg-card: rgba(25, 19, 52, 0.88);
+      --bg-elevated: rgba(16, 12, 34, 0.94);
+      --bg-card: rgba(25, 19, 52, 0.92);
       --text-main: #f6f4ff;
       --text-muted: #b5abd8;
       --border-subtle: rgba(167, 139, 250, 0.25);
@@ -25,15 +25,15 @@
       --accent-secondary: #22d3ee;
       --accent-gold: #fbbf24;
       --accent-live: #fb7185;
-      --glass-shadow: 0 20px 48px rgba(3, 1, 12, 0.65);
-      --hard-shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+      --glass-shadow: 0 18px 42px rgba(3, 1, 12, 0.6);
+      --hard-shadow: 0 5px 0 rgba(0, 0, 0, 0.42);
       --dot: rgba(167, 139, 250, 0.14);
       --wa-bg: #0e0b1d; --wa-panel: #16122b; --wa-header: #221c42; --wa-border: rgba(167, 139, 250, 0.2);
       --wa-incoming: #251f47; --wa-outgoing: #4c1d95; --wa-input: #2d2554; --wa-accent: #9333ea;
     }
     [data-theme="light"] {
       --bg-dark: #f4f1ff;
-      --bg-elevated: rgba(255, 255, 255, 0.95);
+      --bg-elevated: rgba(255, 255, 255, 0.97);
       --bg-card: rgba(255, 255, 255, 0.98);
       --text-main: #15102b;
       --text-muted: #594f7a;
@@ -43,200 +43,250 @@
       --accent-secondary: #0891b2;
       --accent-gold: #d97706;
       --accent-live: #e11d48;
-      --glass-shadow: 0 14px 34px rgba(21, 16, 43, 0.09);
-      --hard-shadow: 0 6px 0 rgba(76, 29, 149, 0.16);
+      --glass-shadow: 0 12px 28px rgba(21, 16, 43, 0.08);
+      --hard-shadow: 0 5px 0 rgba(76, 29, 149, 0.16);
       --dot: rgba(109, 40, 217, 0.12);
       --wa-bg: #f6f3ff; --wa-panel: #ffffff; --wa-header: #ebe5ff; --wa-border: rgba(109, 40, 217, 0.16);
       --wa-incoming: #ede9fe; --wa-outgoing: #ddd6fe; --wa-input: #f3f0ff; --wa-accent: #7e22ce;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
     body {
       margin: 0; min-height: 100vh; color: var(--text-main);
-      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; line-height: 1.7;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; line-height: 1.65;
       background:
         radial-gradient(var(--dot) 1.2px, transparent 1.4px) 0 0 / 26px 26px,
-        radial-gradient(920px 540px at 10% -6%, rgba(168, 85, 247, 0.28), transparent 60%),
-        radial-gradient(880px 520px at 92% 4%, rgba(34, 211, 238, 0.22), transparent 60%),
+        radial-gradient(920px 540px at 10% -6%, rgba(168, 85, 247, 0.24), transparent 60%),
+        radial-gradient(880px 520px at 92% 4%, rgba(34, 211, 238, 0.18), transparent 60%),
         var(--bg-dark);
-      background-attachment: fixed; overflow-x: hidden;
+      background-attachment: fixed;
+      overflow-x: clip;
     }
+
+    /* وضع الأجهزة الضعيفة (Lite) */
+    html[data-perf="lite"] body,
+    html[data-perf="lite"] nav,
+    html[data-perf="lite"] .modal-backdrop {
+      background-attachment: scroll;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    html[data-perf="lite"] body {
+      background: var(--bg-dark);
+    }
+    html[data-perf="lite"] .kick-live-badge,
+    html[data-perf="lite"] .hub-panel.active {
+      animation: none !important;
+    }
+    html[data-perf="lite"] .hero-v2,
+    html[data-perf="lite"] .video-card,
+    html[data-perf="lite"] .drop-card,
+    html[data-perf="lite"] .qr-card,
+    html[data-perf="lite"] .plan-card,
+    html[data-perf="lite"] .stat-box,
+    html[data-perf="lite"] .hub-tabs-bar,
+    html[data-perf="lite"] .btn {
+      box-shadow: none !important;
+    }
+
     h1, h2, h3 { font-family: 'Lalezar', 'Cairo', sans-serif; font-weight: 400; line-height: 1.25; }
     button, input, select, textarea { font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; }
     a { color: inherit; }
-    .container { width: min(1180px, 92%); margin: 0 auto; padding-bottom: 28px; }
+    .container { width: min(1180px, 94%); margin: 0 auto; padding-bottom: 28px; }
 
     .btn, .account-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      font-weight: 800; font-size: 0.94rem; text-decoration: none; cursor: pointer;
-      padding: 10px 20px; border-radius: 14px; border: 2px solid transparent;
-      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.2s, color 0.2s;
+      font-weight: 800; font-size: 0.92rem; text-decoration: none; cursor: pointer;
+      padding: 10px 18px; border-radius: 14px; border: 2px solid transparent;
+      transition: transform 0.14s ease, border-color 0.2s, color 0.2s;
     }
-    .btn-primary { color: #fff; background: linear-gradient(135deg, var(--accent-primary), #6d28d9); box-shadow: 0 5px 0 #3b1480, 0 12px 24px rgba(168,85,247,0.3); }
+    .btn-primary { color: #fff; background: linear-gradient(135deg, var(--accent-primary), #6d28d9); box-shadow: 0 5px 0 #3b1480; }
     .btn-cyan { color: #05121a; background: linear-gradient(135deg, var(--accent-secondary), #38bdf8); box-shadow: 0 5px 0 #0e7490; }
     .btn-outline { color: var(--text-main); background: var(--bg-card); border-color: var(--border-subtle); box-shadow: 0 5px 0 rgba(0,0,0,0.28); }
     .btn-outline:hover, .account-btn:hover { border-color: var(--accent-secondary); color: var(--accent-secondary); }
     .btn:hover { transform: translateY(-2px); }
-    .btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
-    .account-btn { padding: 7px 14px; font-size: 0.88rem; color: var(--text-main); background: var(--bg-card); border-color: var(--border-subtle); }
+    .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+    .account-btn { padding: 7px 12px; font-size: 0.84rem; color: var(--text-main); background: var(--bg-card); border-color: var(--border-subtle); white-space: nowrap; }
 
     nav {
       position: sticky; top: 0; z-index: 60; display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 10px; backdrop-filter: blur(18px); background: var(--bg-elevated);
-      border-bottom: 2px solid var(--border-subtle); padding: 10px 5%;
+      flex-wrap: wrap; gap: 8px; backdrop-filter: blur(14px); background: var(--bg-elevated);
+      border-bottom: 2px solid var(--border-subtle); padding: 9px 4%;
     }
-    .top-bar-actions, .nav-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .brand-logo-wrap { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: var(--text-main); font-family: 'Lalezar', 'Cairo', sans-serif; font-size: 1.45rem; }
-    .brand-tag { font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 0.68rem; padding: 2px 9px; border-radius: 999px; background: rgba(34,211,238,0.18); color: var(--accent-secondary); border: 1px solid rgba(34,211,238,0.45); }
-    .brand-logo-img { width: 46px; height: 46px; border-radius: 14px; object-fit: cover; border: 2px solid var(--accent-secondary); }
-    .lang-switch { display: inline-flex; border: 2px solid var(--border-subtle); border-radius: 12px; overflow: hidden; direction: ltr; }
-    .lang-btn { background: transparent; color: var(--text-muted); border: none; padding: 6px 12px; font-weight: 800; cursor: pointer; }
+    .top-bar-actions, .nav-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-logo-wrap { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--text-main); font-family: 'Lalezar', 'Cairo', sans-serif; font-size: 1.35rem; }
+    .brand-tag { font-family: 'Cairo', sans-serif; font-weight: 900; font-size: 0.65rem; padding: 2px 8px; border-radius: 999px; background: rgba(34,211,238,0.18); color: var(--accent-secondary); border: 1px solid rgba(34,211,238,0.45); }
+    .brand-logo-img { width: 40px; height: 40px; border-radius: 12px; object-fit: cover; border: 2px solid var(--accent-secondary); }
+    .lang-switch { display: inline-flex; border: 2px solid var(--border-subtle); border-radius: 11px; overflow: hidden; direction: ltr; }
+    .lang-btn { background: transparent; color: var(--text-muted); border: none; padding: 5px 10px; font-weight: 800; cursor: pointer; font-size: 0.82rem; }
     .lang-btn.active { background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary)); color: #fff; }
-    .theme-switch-btn, .logout-top-btn { border-radius: 12px; font-weight: 700; cursor: pointer; padding: 7px 12px; }
+    .theme-switch-btn, .logout-top-btn { border-radius: 11px; font-weight: 700; cursor: pointer; padding: 6px 10px; font-size: 0.82rem; white-space: nowrap; }
     .theme-switch-btn { background: var(--bg-card); color: var(--text-main); border: 2px solid var(--border-subtle); }
     .logout-top-btn { background: rgba(244,63,94,0.16); color: #fda4af; border: 2px solid rgba(244,63,94,0.45); }
     .nav-alert-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #f43f5e; margin-inline-start: 6px; }
     .tier-badge { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: rgba(34,211,238,0.16); color: var(--accent-secondary); border: 1px solid var(--accent-secondary); }
 
     .kick-live-banner {
-      display: none; margin: 18px 0 8px; padding: 16px 22px; border-radius: 20px;
+      display: none; margin: 14px 0 6px; padding: 14px 18px; border-radius: 20px;
       background: linear-gradient(90deg, rgba(244,63,94,0.24), rgba(168,85,247,0.22), rgba(34,211,238,0.14));
-      border: 2px solid var(--accent-live); align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      border: 2px solid var(--accent-live); align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       box-shadow: var(--hard-shadow);
     }
-    .kick-live-badge { display: inline-flex; align-items: center; gap: 6px; background: #f43f5e; color: #fff; font-weight: 900; font-size: 0.8rem; padding: 4px 12px; border-radius: 999px; animation: pulseLive 1.5s infinite; }
-    @keyframes pulseLive { 0%,100% { box-shadow: 0 0 0 0 rgba(244,63,94,0.65); } 50% { box-shadow: 0 0 0 9px rgba(244,63,94,0); } }
+    .kick-live-badge { display: inline-flex; align-items: center; gap: 6px; background: #f43f5e; color: #fff; font-weight: 900; font-size: 0.78rem; padding: 4px 11px; border-radius: 999px; animation: pulseLive 1.5s infinite; }
+    @keyframes pulseLive { 0%,100% { box-shadow: 0 0 0 0 rgba(244,63,94,0.65); } 50% { box-shadow: 0 0 0 8px rgba(244,63,94,0); } }
 
     .hero-v2 {
       position: relative; overflow: hidden;
       background: linear-gradient(135deg, rgba(168,85,247,0.24), rgba(34,211,238,0.12) 55%, var(--bg-card));
-      border: 2px solid var(--border-subtle); border-radius: 30px; padding: 36px 34px; margin: 16px 0 22px;
+      border: 2px solid var(--border-subtle); border-radius: 26px; padding: 30px 28px; margin: 14px 0 18px;
       box-shadow: var(--hard-shadow), var(--glass-shadow);
-      display: grid; grid-template-columns: 176px 1fr; gap: 28px; align-items: center;
+      display: grid; grid-template-columns: 164px 1fr; gap: 24px; align-items: center;
     }
-    @media (max-width: 780px) { .hero-v2 { grid-template-columns: 1fr; text-align: center; padding: 26px 20px; } .btn-group { justify-content: center; } }
-    .hero-logo-banner { width: 170px; height: 170px; border-radius: 32px; object-fit: cover; margin: 0 auto; border: 3px solid var(--accent-secondary); box-shadow: 8px 8px 0 var(--accent-primary); transform: rotate(-3deg); }
-    .hero-kicker { display: inline-flex; font-size: 0.78rem; font-weight: 900; color: var(--accent-gold); background: rgba(251,191,36,0.14); border: 1px solid rgba(251,191,36,0.4); padding: 4px 14px; border-radius: 999px; margin-bottom: 10px; }
-    .hero-v2 h1 { margin: 0 0 8px; font-size: clamp(2.1rem, 4.5vw, 3.3rem); }
-    .hero-v2 p { margin: 0 0 18px; color: var(--text-muted); max-width: 660px; }
+    .hero-logo-banner { width: 156px; height: 156px; border-radius: 28px; object-fit: cover; margin: 0 auto; border: 3px solid var(--accent-secondary); box-shadow: 6px 6px 0 var(--accent-primary); transform: rotate(-2deg); }
+    .hero-kicker { display: inline-flex; font-size: 0.76rem; font-weight: 900; color: var(--accent-gold); background: rgba(251,191,36,0.14); border: 1px solid rgba(251,191,36,0.4); padding: 4px 12px; border-radius: 999px; margin-bottom: 8px; }
+    .hero-v2 h1 { margin: 0 0 8px; font-size: clamp(1.9rem, 4.5vw, 3.2rem); }
+    .hero-v2 p { margin: 0 0 16px; color: var(--text-muted); max-width: 660px; font-size: 0.98rem; }
 
-    /* قوائم التبويب */
+    /* التبويبات */
     .hub-tabs-bar {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      background: var(--bg-elevated); border: 2px solid var(--border-subtle); border-radius: 20px;
-      padding: 10px 14px; margin: 0 0 24px; box-shadow: var(--hard-shadow);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--bg-elevated); border: 2px solid var(--border-subtle); border-radius: 18px;
+      padding: 8px 12px; margin: 0 0 20px; box-shadow: var(--hard-shadow);
     }
-    .hub-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hub-tabs { display: flex; gap: 7px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+    .hub-tabs::-webkit-scrollbar { display: none; }
     .hub-tab {
       background: transparent; color: var(--text-muted); border: 2px solid transparent;
-      border-radius: 14px; padding: 10px 18px; font-weight: 900; font-size: 0.96rem;
-      cursor: pointer; transition: 0.18s ease;
+      border-radius: 13px; padding: 9px 15px; font-weight: 900; font-size: 0.92rem;
+      cursor: pointer; transition: 0.16s ease; white-space: nowrap; flex-shrink: 0;
     }
     .hub-tab:hover { color: var(--text-main); background: rgba(168,85,247,0.12); }
     .hub-tab.active {
       color: #fff; background: linear-gradient(135deg, var(--accent-primary), #6d28d9);
       border-color: var(--accent-secondary); box-shadow: 0 4px 0 #3b1480;
     }
+    .hub-shortcuts { display: flex; gap: 7px; flex-wrap: wrap; }
     .hub-panel { display: none; }
-    .hub-panel.active { display: block; animation: fadeTab 0.22s ease; }
-    @keyframes fadeTab { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .hub-panel.active { display: block; animation: fadeTab 0.2s ease; }
+    @keyframes fadeTab { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 
-    .section-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin: 28px 0 16px; }
-    .section-title { display: flex; align-items: center; gap: 12px; font-size: 1.6rem; margin: 0; }
-    .section-title::before { content: ""; width: 8px; height: 28px; border-radius: 999px; background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary)); }
+    .section-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin: 24px 0 14px; }
+    .section-title { display: flex; align-items: center; gap: 10px; font-size: 1.5rem; margin: 0; }
+    .section-title::before { content: ""; width: 7px; height: 26px; border-radius: 999px; background: linear-gradient(180deg, var(--accent-primary), var(--accent-secondary)); }
 
-    .videos-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
-    .video-card { background: var(--bg-card); border: 2px solid var(--border-subtle); border-radius: 20px; overflow: hidden; box-shadow: var(--hard-shadow); display: flex; flex-direction: column; transition: transform 0.2s, border-color 0.2s; }
-    .video-card:hover { transform: translateY(-4px); border-color: var(--accent-secondary); }
+    .videos-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 16px; }
+    .video-card { background: var(--bg-card); border: 2px solid var(--border-subtle); border-radius: 18px; overflow: hidden; box-shadow: var(--hard-shadow); display: flex; flex-direction: column; }
     .video-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--bg-dark); }
-    .video-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: space-between; }
-    .video-body h3 { margin: 0; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 0.98rem; line-height: 1.55; }
-    .video-link { width: 100%; padding: 8px 14px; }
+    .video-body { padding: 13px 14px 15px; display: flex; flex-direction: column; gap: 10px; flex: 1; justify-content: space-between; }
+    .video-body h3 { margin: 0; font-family: 'Cairo', sans-serif; font-weight: 800; font-size: 0.95rem; line-height: 1.5; }
+    .video-link { width: 100%; padding: 8px 12px; }
 
-    /* كروت المتجر واللعبة */
     .showcase-hero {
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
-      padding: 24px 26px; border-radius: 24px; margin-bottom: 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      padding: 20px 22px; border-radius: 22px; margin-bottom: 16px;
       background: linear-gradient(135deg, rgba(168,85,247,0.2), rgba(34,211,238,0.12), var(--bg-card));
       border: 2px solid var(--border-strong); box-shadow: var(--hard-shadow);
     }
-    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 18px; }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 16px; }
     .filter-pill {
-      padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; cursor: pointer;
+      padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 0.84rem; cursor: pointer;
       background: var(--bg-card); color: var(--text-muted); border: 2px solid var(--border-subtle);
     }
     .filter-pill.active { color: #06121a; background: var(--accent-secondary); border-color: var(--accent-secondary); }
 
-    .drop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
-    .drop-card {
-      background: var(--bg-card); border: 2px solid var(--border-subtle); border-radius: 22px;
-      padding: 20px; box-shadow: var(--hard-shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
-      transition: transform 0.2s, border-color 0.2s;
+    .drop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .drop-card, .idea-box {
+      background: var(--bg-card); border: 2px solid var(--border-subtle); border-radius: 20px;
+      padding: 18px 20px; box-shadow: var(--hard-shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
     }
-    .drop-card:hover { transform: translateY(-4px); border-color: var(--accent-secondary); }
-    .drop-tag { display: inline-block; width: fit-content; font-size: 0.74rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: rgba(251,191,36,0.16); color: var(--accent-gold); border: 1px solid rgba(251,191,36,0.4); }
+    .idea-box { margin-top: 20px; border-color: var(--border-strong); }
+    .idea-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .idea-box input, .idea-box select, .idea-box textarea {
+      width: 100%; padding: 10px 13px; border-radius: 12px; border: 2px solid var(--border-subtle);
+      background: var(--bg-dark); color: var(--text-main); outline: none; font-size: 0.92rem;
+    }
+    .idea-box input:focus, .idea-box select:focus, .idea-box textarea:focus { border-color: var(--accent-secondary); }
+    .drop-tag { display: inline-block; width: fit-content; font-size: 0.72rem; font-weight: 900; padding: 3px 10px; border-radius: 999px; background: rgba(251,191,36,0.16); color: var(--accent-gold); border: 1px solid rgba(251,191,36,0.4); }
     .drop-tag.cyan { background: rgba(34,211,238,0.16); color: var(--accent-secondary); border-color: rgba(34,211,238,0.45); }
-    .drop-price { font-family: 'Lalezar', 'Cairo', sans-serif; font-size: 1.5rem; color: var(--accent-secondary); }
-    .stat-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .stat-box { background: var(--bg-card); border: 2px solid var(--border-subtle); border-radius: 18px; padding: 16px; text-align: center; box-shadow: var(--hard-shadow); }
-    .stat-num { font-family: 'Lalezar', 'Cairo', sans-serif; font-size: 1.8rem; color: var(--accent-gold); line-height: 1.1; }
+    .drop-price { font-family: 'Lalezar', 'Cairo', sans-serif; font-size: 1.4rem; color: var(--accent-secondary); }
+    .stat-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .stat-box { background: var(--bg-card); border: 2px solid var(--border-subtle); border-radius: 16px; padding: 14px; text-align: center; box-shadow: var(--hard-shadow); }
+    .stat-num { font-family: 'Lalezar', 'Cairo', sans-serif; font-size: 1.7rem; color: var(--accent-gold); line-height: 1.1; }
 
     .qr-card, .plan-card, .locked-box, .sub-status-banner {
-      background: var(--bg-card); border: 2px solid var(--border-subtle); border-radius: 22px; padding: 26px; box-shadow: var(--hard-shadow), var(--glass-shadow);
+      background: var(--bg-card); border: 2px solid var(--border-subtle); border-radius: 20px; padding: 22px; box-shadow: var(--hard-shadow), var(--glass-shadow);
     }
-    .links-qr-grid, .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-bottom: 24px; }
-    .qr-card { align-items: center; text-align: center; display: flex; flex-direction: column; gap: 14px; }
-    .qr-card img.qr-custom-img { width: 185px; height: 215px; object-fit: contain; border-radius: 16px; }
-    .qr-card canvas { width: 160px; height: 160px; background: #fff; padding: 8px; border-radius: 14px; }
-    .plan-card { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .links-qr-grid, .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 18px; margin-bottom: 22px; }
+    .qr-card { align-items: center; text-align: center; display: flex; flex-direction: column; gap: 12px; }
+    .qr-card img.qr-custom-img { width: 170px; height: 195px; object-fit: contain; border-radius: 14px; }
+    .qr-card canvas { width: 150px; height: 150px; background: #fff; padding: 8px; border-radius: 14px; }
+    .plan-card { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
     .plan-card.featured { border-color: var(--accent-gold); background: linear-gradient(160deg, rgba(251,191,36,0.14), var(--bg-card) 62%); }
-    .plan-price { font-family: 'Lalezar', 'Cairo', sans-serif; font-size: 2.1rem; color: var(--accent-secondary); margin: 6px 0 12px; }
+    .plan-price { font-family: 'Lalezar', 'Cairo', sans-serif; font-size: 2rem; color: var(--accent-secondary); margin: 6px 0 10px; }
     .plan-card.featured .plan-price { color: var(--accent-gold); }
-    .plan-list { list-style: none; padding: 0; margin: 0; color: var(--text-muted); display: flex; flex-direction: column; gap: 8px; }
+    .plan-list { list-style: none; padding: 0; margin: 0; color: var(--text-muted); display: flex; flex-direction: column; gap: 7px; }
     .locked-box { border-style: dashed; border-color: var(--border-strong); text-align: center; color: var(--text-muted); }
-    .sub-status-banner { display: none; margin-bottom: 22px; border-color: var(--border-strong); }
+    .sub-status-banner { display: none; margin-bottom: 20px; border-color: var(--border-strong); }
     .sub-status-banner.visible { display: block; }
 
-    .ad-slot-section { margin: 26px 0 34px; }
-    .ad-slot-card { background: var(--bg-card); border: 2px dashed var(--border-subtle); border-radius: 20px; padding: 14px; text-align: center; min-height: 112px; }
-    .ad-slot-label { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 8px; }
+    .ad-slot-section { margin: 22px 0 28px; }
+    .ad-slot-card { background: var(--bg-card); border: 2px dashed var(--border-subtle); border-radius: 18px; padding: 12px; text-align: center; min-height: 104px; }
+    .ad-slot-label { font-size: 0.7rem; color: var(--text-muted); margin-bottom: 6px; }
 
-    .bondoa-mail-panel, .admin-panel { display: none; background: var(--wa-panel); border: 2px solid var(--wa-border); border-radius: 22px; overflow: hidden; margin: 20px 0 34px; box-shadow: var(--hard-shadow); }
+    .bondoa-mail-panel, .admin-panel { display: none; background: var(--wa-panel); border: 2px solid var(--wa-border); border-radius: 20px; overflow: hidden; margin: 18px 0 28px; box-shadow: var(--hard-shadow); }
     .bondoa-mail-panel.open, .admin-panel.open { display: block; }
-    .admin-panel { background: var(--bg-card); border-color: var(--border-strong); padding: 22px; }
-    .wa-shell { display: grid; grid-template-columns: 315px 1fr; height: 540px; }
-    @media (max-width: 820px) { .wa-shell { grid-template-columns: 1fr; height: 640px; } .wa-sidebar { max-height: 210px; } }
+    .admin-panel { background: var(--bg-card); border-color: var(--border-strong); padding: 20px; }
+    .wa-shell { display: grid; grid-template-columns: 300px 1fr; height: 520px; }
     .wa-sidebar { border-inline-end: 1px solid var(--wa-border); display: flex; flex-direction: column; min-height: 0; }
-    .wa-side-header, .wa-chat-header, .wa-composer { background: var(--wa-header); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--wa-border); }
+    .wa-side-header, .wa-chat-header, .wa-composer { background: var(--wa-header); padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--wa-border); }
+    .wa-composer { border-bottom: none; border-top: 1px solid var(--wa-border); }
     .wa-search-wrap { padding: 8px 10px; border-bottom: 1px solid var(--wa-border); }
     .wa-search-input { width: 100%; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--wa-border); background: var(--wa-input); color: var(--text-main); outline: none; }
     .wa-contacts { flex: 1; overflow-y: auto; }
     .wa-contact-item { padding: 10px 12px; display: flex; gap: 10px; align-items: center; cursor: pointer; border-bottom: 1px solid var(--wa-border); }
     .wa-contact-item.active { background: rgba(168,85,247,0.24); }
-    .wa-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); color: #fff; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .wa-avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); color: #fff; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .wa-main { display: flex; flex-direction: column; min-height: 0; background: var(--wa-bg); }
-    .wa-messages { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
-    .msg-bubble { max-width: 75%; padding: 8px 13px; border-radius: 14px; font-size: 0.92rem; word-break: break-word; }
+    .wa-messages { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .msg-bubble { max-width: 82%; padding: 8px 12px; border-radius: 14px; font-size: 0.9rem; word-break: break-word; }
     .msg-out { align-self: flex-start; background: var(--wa-outgoing); }
     .msg-in { align-self: flex-end; background: var(--wa-incoming); }
-    .wa-disabled-banner { display: none; background: rgba(244,63,94,0.16); color: #fda4af; text-align: center; padding: 8px; font-size: 0.85rem; font-weight: 700; }
+    .wa-disabled-banner { display: none; background: rgba(244,63,94,0.16); color: #fda4af; text-align: center; padding: 8px; font-size: 0.84rem; font-weight: 700; }
     .wa-composer input { flex: 1; padding: 10px 14px; border-radius: 22px; border: 1px solid var(--wa-border); background: var(--wa-input); color: var(--text-main); outline: none; margin: 0 !important; }
-    .wa-send-btn { background: var(--wa-accent); color: #fff; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; font-weight: 900; }
-    .wa-icon-btn { background: transparent; border: 1px solid var(--wa-border); color: var(--text-main); border-radius: 9px; padding: 5px 10px; cursor: pointer; font-weight: 700; }
+    .wa-send-btn { background: var(--wa-accent); color: #fff; border: none; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; font-weight: 900; flex-shrink: 0; }
+    .wa-icon-btn { background: transparent; border: 1px solid var(--wa-border); color: var(--text-main); border-radius: 9px; padding: 5px 9px; cursor: pointer; font-weight: 700; }
 
-    .status-msg { font-size: 0.88rem; margin: 8px 0; color: var(--accent-secondary); }
-    .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(5,3,14,0.72); backdrop-filter: blur(6px); }
+    .status-msg { font-size: 0.88rem; margin: 8px 0; color: var(--accent-secondary); font-weight: 700; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 14px; background: rgba(5,3,14,0.75); backdrop-filter: blur(6px); }
     .modal-backdrop.open { display: flex; }
-    .modal-box { width: min(460px, 100%); max-width: 460px; padding: 26px; background: var(--bg-card); color: var(--text-main); border: 2px solid var(--border-strong); border-radius: 24px; box-shadow: var(--hard-shadow); max-height: 88vh; overflow-y: auto; }
-    .modal-box h3 { margin: 0 0 14px; font-size: 1.6rem; }
-    .modal-box input, .modal-box select, .modal-box textarea { width: 100%; padding: 11px 13px; margin-bottom: 12px; border-radius: 12px; border: 2px solid var(--border-subtle); background: var(--bg-dark); color: var(--text-main); outline: none; }
-    .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; margin-top: 6px; }
-    .admin-card { background: var(--bg-dark); border: 2px solid var(--border-subtle); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+    .modal-box { width: min(460px, 100%); max-width: 460px; padding: 22px; background: var(--bg-card); color: var(--text-main); border: 2px solid var(--border-strong); border-radius: 22px; box-shadow: var(--hard-shadow); max-height: 88vh; overflow-y: auto; }
+    .modal-box h3 { margin: 0 0 12px; font-size: 1.5rem; }
+    .modal-box input, .modal-box select, .modal-box textarea { width: 100%; padding: 10px 12px; margin-bottom: 10px; border-radius: 12px; border: 2px solid var(--border-subtle); background: var(--bg-dark); color: var(--text-main); outline: none; }
+    .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 6px; }
+    .admin-card { background: var(--bg-dark); border: 2px solid var(--border-subtle); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
     .mail-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border-subtle); margin-bottom: 14px; }
-    footer { display: block; border-top: 2px solid var(--border-subtle); background: var(--bg-elevated); margin-top: 50px; padding: 26px 5% 30px; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
-    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 12px; }
+    footer { display: block; border-top: 2px solid var(--border-subtle); background: var(--bg-elevated); margin-top: 44px; padding: 24px 4% 28px; text-align: center; color: var(--text-muted); font-size: 0.88rem; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 12px; }
     .footer-links a { text-decoration: none; font-weight: 800; color: var(--text-main); }
+
+    @media (max-width: 820px) {
+      .hero-v2 { grid-template-columns: 1fr; text-align: center; padding: 22px 16px; gap: 16px; }
+      .hero-logo-banner { width: 124px; height: 124px; border-radius: 24px; transform: none; }
+      .btn-group { justify-content: center; }
+      .hub-tabs-bar { flex-direction: column; align-items: stretch; }
+      .hub-shortcuts { justify-content: center; }
+      .wa-shell { grid-template-columns: 1fr; height: 610px; }
+      .wa-sidebar { max-height: 190px; }
+    }
+    @media (max-width: 520px) {
+      nav { padding: 8px 3%; }
+      .brand-logo-wrap { font-size: 1.15rem; }
+      .brand-tag { display: none; }
+      .btn { width: 100%; }
+      .btn-group .btn { width: auto; flex: 1 1 140px; }
+      .videos-row { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -250,6 +300,7 @@
       </a>
     </div>
     <div class="nav-right">
+      <button id="perf-toggle-btn" class="theme-switch-btn" onclick="togglePerfMode()" title="Performance mode">⚡ Lite</button>
       <button id="bondoa-mail-btn" class="account-btn" style="display:none;" onclick="toggleBondoaMail()"><span data-t="mailBtn">بندق إيميل ✉️</span><span id="nav-mail-dot" class="nav-alert-dot" style="display:none;"></span></button>
       <button id="admin-panel-btn" class="account-btn" style="display:none;" onclick="toggleAdminPanel()" data-t="adminBtn">لوحة الأدمن</button>
       <button id="account-trigger" class="account-btn" onclick="openAccountModal()" data-t="accountBtn">حسابي</button>
@@ -297,7 +348,7 @@
         <button id="tab-btn-shop" class="hub-tab" role="tab" aria-selected="false" onclick="switchHubTab('shop')" data-t="tabShop">Shop News</button>
         <button id="tab-btn-tatd" class="hub-tab" role="tab" aria-selected="false" onclick="switchHubTab('tatd')">TATD</button>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div class="hub-shortcuts">
         <a class="account-btn" href="#qr-section" data-t="navQr">QR Code</a>
         <a class="account-btn" href="#plans-section" data-t="navPlans">العضويات</a>
       </div>
@@ -312,7 +363,7 @@
       <div id="videos-grid" class="videos-row"></div>
     </section>
 
-    <!-- Tab 2: Shop News (Bondoa Store) -->
+    <!-- Tab 2: Shop News -->
     <section id="tab-panel-shop" class="hub-panel">
       <div class="showcase-hero">
         <div>
@@ -322,17 +373,15 @@
         </div>
         <a href="https://whatsapp.com/channel/0029Vb9zBFb6rsQnsS3x2x1k" target="_blank" rel="noopener noreferrer" class="btn btn-cyan" data-t="openStore">افتح قناة Bondoa Store ↗</a>
       </div>
-
       <div class="filter-pills">
         <button class="filter-pill active" onclick="filterShopDrops('all', this)" data-t="filterAll">الكل</button>
         <button class="filter-pill" onclick="filterShopDrops('drop', this)" data-t="filterDrops">دفعات جديدة</button>
         <button class="filter-pill" onclick="filterShopDrops('offer', this)" data-t="filterOffers">عروض خاصة</button>
       </div>
-
       <div id="shop-drops-grid" class="drop-grid"></div>
     </section>
 
-    <!-- Tab 3: TATD (The Attack Tower Defense) -->
+    <!-- Tab 3: TATD -->
     <section id="tab-panel-tatd" class="hub-panel">
       <div class="showcase-hero">
         <div>
@@ -344,13 +393,38 @@
       </div>
 
       <div class="stat-strip">
-        <div class="stat-box"><div class="stat-num">10</div><div style="color:var(--text-muted);font-size:0.88rem;" data-t="statIslands">جزر Story Mode</div></div>
-        <div class="stat-box"><div class="stat-num">∞</div><div style="color:var(--text-muted);font-size:0.88rem;">Infinity Mode</div></div>
-        <div class="stat-box"><div class="stat-num">5x</div><div style="color:var(--text-muted);font-size:0.88rem;" data-t="statSpeed">سرعات لعب (2x/3x/5x)</div></div>
-        <div class="stat-box"><div class="stat-num">Pity</div><div style="color:var(--text-muted);font-size:0.88rem;" data-t="statSys">Summon &amp; Blessings</div></div>
+        <div class="stat-box"><div class="stat-num">10</div><div style="color:var(--text-muted);font-size:0.86rem;" data-t="statIslands">جزر Story Mode</div></div>
+        <div class="stat-box"><div class="stat-num">∞</div><div style="color:var(--text-muted);font-size:0.86rem;">Infinity Mode</div></div>
+        <div class="stat-box"><div class="stat-num">5x</div><div style="color:var(--text-muted);font-size:0.86rem;" data-t="statSpeed">سرعات لعب (2x/3x/5x)</div></div>
+        <div class="stat-box"><div class="stat-num">Pity</div><div style="color:var(--text-muted);font-size:0.86rem;" data-t="statSys">Summon &amp; Blessings</div></div>
       </div>
 
       <div id="tatd-features-grid" class="drop-grid"></div>
+
+      <!-- اكتب أفكارك وأرسلها للمطور -->
+      <div class="idea-box">
+        <div>
+          <span class="drop-tag cyan" data-t="ideaBadge">DEV FEEDBACK</span>
+          <h3 style="margin:8px 0 4px;font-size:1.45rem;" data-t="ideaTitle">اكتب أفكارك وأرسلها للمطور 💡</h3>
+          <p style="color:var(--text-muted);margin:0;" data-t="ideaDesc">عندك فكرة وحدة جديدة، ماب، أو تعديل في The Attack Tower Defense؟ ابعتها مباشرة لفريق التطوير.</p>
+        </div>
+        <div class="idea-form-grid">
+          <input id="idea-author" data-tp="ideaAuthorPh" placeholder="اسمك أو يوزرك في Roblox">
+          <select id="idea-type">
+            <option value="unit">وحدة / شخصية جديدة (Unit)</option>
+            <option value="mode">طور أو جزيرة (Story / Mode)</option>
+            <option value="balance">توازن أو نظام (Balance / UI)</option>
+            <option value="bug">إبلاغ عن مشكلة (Bug)</option>
+          </select>
+        </div>
+        <input id="idea-title" data-tp="ideaTitlePh" placeholder="عنوان الفكرة باختصار">
+        <textarea id="idea-details" rows="3" data-tp="ideaDetailsPh" placeholder="اشرح فكرتك بالتفصيل..."></textarea>
+        <div class="btn-group">
+          <button id="send-idea-btn" class="btn btn-primary" onclick="submitTatdIdea()" data-t="sendIdea">إرسال الفكرة للمطور 🚀</button>
+          <button class="btn btn-outline" onclick="sendIdeaViaBondoaMail()" data-t="sendIdeaMail">إرسال عبر بندق إيميل ✉️</button>
+        </div>
+        <div id="idea-status" class="status-msg"></div>
+      </div>
     </section>
 
     <section id="bondoa-mail-panel" class="bondoa-mail-panel">
@@ -417,13 +491,13 @@
       <div class="qr-card">
         <h3>YouTube QR</h3>
         <img src="Youtube BG QR.png" alt="YouTube QR" class="qr-custom-img" onload="this.style.display='block';document.getElementById('yt-qr-canvas').style.display='none';" onerror="this.style.display='none';document.getElementById('yt-qr-canvas').style.display='block';">
-        <canvas id="yt-qr-canvas" width="160" height="160"></canvas>
+        <canvas id="yt-qr-canvas" width="150" height="150"></canvas>
         <a id="yt-qr-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;" data-t="btnYt">قناة يوتيوب</a>
       </div>
       <div class="qr-card">
         <h3>Kick QR</h3>
         <img src="Kick BG QR.png" alt="Kick QR" class="qr-custom-img" onload="this.style.display='block';document.getElementById('kick-qr-canvas').style.display='none';" onerror="this.style.display='none';document.getElementById('kick-qr-canvas').style.display='block';">
-        <canvas id="kick-qr-canvas" width="160" height="160"></canvas>
+        <canvas id="kick-qr-canvas" width="150" height="150"></canvas>
         <a id="kick-qr-link" href="https://kick.com/bondoa-gamer" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="width:100%;" data-t="btnKick">بث Kick المباشر</a>
       </div>
     </div>
@@ -550,14 +624,33 @@
 
     let currentUser = null, currentProfile = null, activeConversationId = null, activePeerUsername = null, conversations = [], chatSettingsMap = {}, adsensePushed = false, currentShopFilter = 'all';
 
+    function detectAutoPerf() {
+      const saved = localStorage.getItem('bg_perf');
+      if (saved === 'lite' || saved === 'pro') return saved;
+      const cores = navigator.hardwareConcurrency || 8;
+      const mem = navigator.deviceMemory || 8;
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      return (reduced || cores <= 4 || mem <= 4) ? 'lite' : 'pro';
+    }
+    function applyPerfMode(mode) {
+      document.documentElement.setAttribute('data-perf', mode);
+      localStorage.setItem('bg_perf', mode);
+      const btn = document.getElementById('perf-toggle-btn');
+      if (btn) btn.textContent = mode === 'lite' ? '⚡ Lite' : '✨ Pro';
+    }
+    function togglePerfMode() {
+      const cur = document.documentElement.getAttribute('data-perf') || 'pro';
+      applyPerfMode(cur === 'lite' ? 'pro' : 'lite');
+    }
+    applyPerfMode(detectAutoPerf());
+
     const T = {
       ar: {
         logout: 'خروج', mailBtn: 'بندق إيميل ✉️', adminBtn: 'لوحة الأدمن', accountBtn: 'حسابي',
         navQr: 'QR Code', navPlans: 'العضويات', tabShop: 'أخبار الشوب',
         mailTitle: 'بندق إيميل ✉️', close: 'إغلاق', selectChat: 'اختر محادثة أو اضغط +',
         clearChat: 'مسح المحادثة', adminTitle: 'إدارة طلبات فودافون كاش والرتب 🛡️',
-        kicker: '⚡ BONDOA GAMER • OFFICIAL HUB',
-        heroTitle: 'مرحباً بكم في Bondoa Home',
+        kicker: '⚡ BONDOA GAMER • OFFICIAL HUB', heroTitle: 'مرحباً بكم في Bondoa Home',
         heroDesc: 'المنصة الرسمية لمتابعة مقاطع Bondoa Gamer، أخبار متجر Bondoa Store، وتحديثات لعبة TATD.',
         btnYt: 'قناة يوتيوب', btnKick: 'بث Kick المباشر', btnStore: 'Bondoa Store',
         paidTitle: 'الفيديوهات المدفوعة الحصرية 🔒', latestTitle: 'أحدث الفيديوهات', refreshVideos: 'تحديث الفيديوهات ↻',
@@ -566,6 +659,10 @@
         openStore: 'افتح قناة Bondoa Store ↗', filterAll: 'الكل', filterDrops: 'دفعات جديدة', filterOffers: 'عروض خاصة',
         tatdBadge: 'إطلاق الشتاء • 14 يناير 2027', tatdDesc: 'القناة الرسمية للعبة The Attack Tower Defense — تسريبات، عروض، وأخبار التحديثات.',
         openTatd: 'افتح قناة @TheAttackTD ↗', statIslands: 'جزر Story Mode', statSpeed: 'سرعات لعب (2x/3x/5x)', statSys: 'Summon & Blessings',
+        ideaBadge: 'DEV FEEDBACK', ideaTitle: 'اكتب أفكارك وأرسلها للمطور 💡',
+        ideaDesc: 'عندك فكرة وحدة جديدة، ماب، أو تعديل في The Attack Tower Defense؟ ابعتها مباشرة لفريق التطوير.',
+        ideaAuthorPh: 'اسمك أو يوزرك في Roblox', ideaTitlePh: 'عنوان الفكرة باختصار', ideaDetailsPh: 'اشرح فكرتك بالتفصيل...',
+        sendIdea: 'إرسال الفكرة للمطور 🚀', sendIdeaMail: 'إرسال عبر بندق إيميل ✉️',
         qrTitle: 'الروابط و QR Code', plansTitle: 'العضويات والاشتراكات الشهرية',
         proPrice: '60 ج.م / شهرياً', premPrice: '175 ج.م / شهرياً', vipPrice: '350 ج.م / شهرياً',
         proPerk: '✅ فتح الفيديوهات المدفوعة الحصرية', premPerk: '✅ مزايا Pro + إمكانية التسجيل في فيديوهات القناة', vipPerk: '✅ مزايا Premium + مراسلة مباشرة عبر بندق إيميل',
@@ -585,8 +682,7 @@
         navQr: 'QR Code', navPlans: 'Memberships', tabShop: 'Shop News',
         mailTitle: 'Bondoa Mail ✉️', close: 'Close', selectChat: 'Select a chat or press +',
         clearChat: 'Clear Chat', adminTitle: 'Vodafone Cash & Tiers Admin 🛡️',
-        kicker: '⚡ BONDOA GAMER • OFFICIAL HUB',
-        heroTitle: 'Welcome to Bondoa Home',
+        kicker: '⚡ BONDOA GAMER • OFFICIAL HUB', heroTitle: 'Welcome to Bondoa Home',
         heroDesc: 'Official hub for Bondoa Gamer videos, Bondoa Store news, and TATD updates.',
         btnYt: 'YouTube Channel', btnKick: 'Kick Live', btnStore: 'Bondoa Store',
         paidTitle: 'Exclusive Paid Videos 🔒', latestTitle: 'Latest Videos', refreshVideos: 'Refresh Videos ↻',
@@ -595,6 +691,10 @@
         openStore: 'Open Bondoa Store ↗', filterAll: 'All', filterDrops: 'New Drops', filterOffers: 'Special Deals',
         tatdBadge: 'WINTER LAUNCH • JAN 14, 2027', tatdDesc: 'Official channel for The Attack Tower Defense — leaks, trailers, and update news.',
         openTatd: 'Open @TheAttackTD ↗', statIslands: 'Story Mode Islands', statSpeed: 'Speeds (2x/3x/5x)', statSys: 'Summon & Blessings',
+        ideaBadge: 'DEV FEEDBACK', ideaTitle: 'Write Your Ideas & Send to Dev 💡',
+        ideaDesc: 'Have a unit, island, or balance idea for The Attack Tower Defense? Send it directly to the dev team.',
+        ideaAuthorPh: 'Your name or Roblox username', ideaTitlePh: 'Short idea title', ideaDetailsPh: 'Describe your idea in detail...',
+        sendIdea: 'Send Idea to Dev 🚀', sendIdeaMail: 'Send via Bondoa Mail ✉️',
         qrTitle: 'Links & QR Codes', plansTitle: 'Monthly Memberships',
         proPrice: '60 EGP / month', premPrice: '175 EGP / month', vipPrice: '350 EGP / month',
         proPerk: '✅ Unlock exclusive paid videos', premPerk: '✅ Pro perks + chance to join channel videos', vipPerk: '✅ Premium perks + direct chat via Bondoa Mail',
@@ -618,11 +718,11 @@
         <div class="drop-card">
           <div>
             <span class="drop-tag ${x.kind === 'drop' ? 'cyan' : ''}">${escapeHtml(lang === 'ar' ? x.tagAr : x.tagEn)}</span>
-            <h3 style="margin:10px 0 6px;font-size:1.35rem;">${escapeHtml(lang === 'ar' ? x.titleAr : x.titleEn)}</h3>
+            <h3 style="margin:10px 0 6px;font-size:1.3rem;">${escapeHtml(lang === 'ar' ? x.titleAr : x.titleEn)}</h3>
             <p style="color:var(--text-muted);margin:0;">${escapeHtml(lang === 'ar' ? x.descAr : x.descEn)}</p>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-            <span class="drop-price">${escapeHtml(x.priceAr ? (lang === 'ar' ? x.priceAr : x.priceEn) : 'Bondoa Store')}</span>
+            <span class="drop-price">${escapeHtml(lang === 'ar' ? x.priceAr : x.priceEn)}</span>
             <a href="${STORE_WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${d.openStore}</a>
           </div>
         </div>
@@ -642,12 +742,63 @@
         <div class="drop-card">
           <div>
             <span class="drop-tag ${x.kind === 'cyan' ? 'cyan' : ''}">${escapeHtml(lang === 'ar' ? x.tagAr : x.tagEn)}</span>
-            <h3 style="margin:10px 0 6px;font-size:1.35rem;">${escapeHtml(lang === 'ar' ? x.titleAr : x.titleEn)}</h3>
+            <h3 style="margin:10px 0 6px;font-size:1.3rem;">${escapeHtml(lang === 'ar' ? x.titleAr : x.titleEn)}</h3>
             <p style="color:var(--text-muted);margin:0;">${escapeHtml(x.descAr)}</p>
           </div>
           <a href="${TATD_YT_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">${d.openTatd}</a>
         </div>
       `).join('');
+    }
+
+    async function submitTatdIdea() {
+      const statusEl = document.getElementById('idea-status');
+      const author = (document.getElementById('idea-author').value || '').trim() || getMyUsername();
+      const type = document.getElementById('idea-type').value;
+      const title = (document.getElementById('idea-title').value || '').trim();
+      const details = (document.getElementById('idea-details').value || '').trim();
+      if (!title || !details) {
+        statusEl.textContent = 'اكتب عنوان الفكرة والتفاصيل الأول.';
+        return;
+      }
+      const btn = document.getElementById('send-idea-btn');
+      btn.disabled = true;
+      try {
+        const { error } = await sb.from('tatd_ideas').insert({
+          user_id: currentUser?.id || null,
+          author_name: author,
+          idea_type: type,
+          title,
+          details
+        });
+        if (error) throw error;
+        statusEl.textContent = 'تم إرسال فكرتك للمطور بنجاح ✅';
+        document.getElementById('idea-title').value = '';
+        document.getElementById('idea-details').value = '';
+      } catch (_) {
+        const drafts = JSON.parse(localStorage.getItem('tatd_ideas_drafts') || '[]');
+        drafts.unshift({ author, type, title, details, ts: Date.now() });
+        localStorage.setItem('tatd_ideas_drafts', JSON.stringify(drafts.slice(0, 20)));
+        statusEl.textContent = 'اتحفظت محلياً — تقدر تبعتها فوراً عبر زر «إرسال عبر بندق إيميل».';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function sendIdeaViaBondoaMail() {
+      const statusEl = document.getElementById('idea-status');
+      const author = (document.getElementById('idea-author').value || '').trim() || getMyUsername();
+      const type = document.getElementById('idea-type').value;
+      const title = (document.getElementById('idea-title').value || '').trim();
+      const details = (document.getElementById('idea-details').value || '').trim();
+      if (!title || !details) { statusEl.textContent = 'اكتب عنوان الفكرة والتفاصيل الأول.'; return; }
+      if (!currentUser) { openAccountModal(); return; }
+      const text = `[TATD Idea - ${type}] ${title}\nFrom: ${author}\n${details}`;
+      await sb.from('bondoa_chat_messages').insert({
+        chat_user_id: currentUser.id, sender_role: 'user', sender_name: author,
+        recipient_username: ADMIN_USERNAME, message_text: text, is_read: false
+      });
+      statusEl.textContent = 'تم إرسالها في بندق إيميل ✉️';
+      await toggleBondoaMail(true);
     }
 
     function switchHubTab(tab) {
@@ -864,7 +1015,7 @@
       const grid = document.getElementById('videos-grid');
       grid.innerHTML = items.map(e => `
         <div class="video-card">
-          ${e.vid ? `<img src="https://i.ytimg.com/vi/${e.vid}/hqdefault.jpg" alt="${escapeHtml(e.title)}" loading="lazy">` : ''}
+          ${e.vid ? `<img src="https://i.ytimg.com/vi/${e.vid}/hqdefault.jpg" alt="${escapeHtml(e.title)}" loading="lazy" decoding="async">` : ''}
           <div class="video-body">
             <h3>${escapeHtml(e.title)}</h3>
             <a href="${e.link}" target="_blank" rel="noopener noreferrer" class="btn btn-outline video-link">${d.watchVideo}</a>
@@ -899,7 +1050,7 @@
           return txt;
         }));
         const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
-        const items = Array.from(doc.querySelectorAll('entry')).slice(0, 8).map(entry => ({
+        const items = Array.from(doc.querySelectorAll('entry')).slice(0, 6).map(entry => ({
           title: entry.querySelector('title')?.textContent || '',
           link: entry.querySelector('link')?.getAttribute('href') || '#',
           vid: entry.querySelector('yt\\:videoId, videoId')?.textContent || ''
@@ -932,8 +1083,8 @@
     setLang(getLang());
     refreshSession();
     checkKickLive();
-    setInterval(checkKickLive, 60000);
-    window.addEventListener('load', () => setTimeout(initAdSenseSlot, 400));
+    setInterval(checkKickLive, 90000);
+    window.addEventListener('load', () => setTimeout(initAdSenseSlot, 600));
   </script>
 </body>
 </html>
